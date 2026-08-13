@@ -47,8 +47,5 @@ jobs:
       - name: Run parity + full testthat
         env:
           RETICULATE_PYTHON: ${{ github.workspace }}/.venv-pygsp/bin/python
-          R_LIBS_USER: ${{ github.workspace }}/.Rlib
-          R_LIBS: ${{ github.workspace }}/.Rlib
         run: |
-          mkdir -p .Rlib
           Rscript -e "devtools::test(stop_on_failure = TRUE)"
