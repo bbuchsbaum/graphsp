@@ -1,18 +1,31 @@
-Package: rgsp
+Package: graphsp
 Type: Package
-Title: Graph Signal Processing Toolkit in R (Port of PyGSP)
-Version: 0.2.1.9000
-Authors@R: person(given = "Brad", family = "Buchsbaum", email = "brad.buchsbaum@gmail.com", role = c("aut", "cre"))
-Description: Graph signal processing on graphs (construction, filters, spectral transforms,
-    learning/optimization) ported from PyGSP 0.6.1 (EPFL LTS2, BSD-3-Clause; see
-    inst/COPYRIGHTS). Core numerics implemented in C++ via RcppArmadillo with optional
-    OpenMP acceleration.
+Title: Graph Signal Processing
+Version: 0.3.0
+Authors@R: c(
+    person(given = "Brad", family = "Buchsbaum",
+           email = "brad.buchsbaum@gmail.com", role = c("aut", "cre", "cph")),
+    person(given = "EPFL LTS2", role = "cph",
+           comment = "PyGSP, from which this package is derived (see inst/COPYRIGHTS)"))
+Copyright: See inst/COPYRIGHTS for details on ported PyGSP code.
+Description: Tools for signal processing on graphs, including graph
+    construction, spectral decompositions, the graph Fourier transform,
+    filtering with Chebyshev polynomial and exact spectral methods,
+    spectral graph wavelets, multiresolution reduction, sparsification,
+    and graph learning, following the framework of Shuman et al. (2013)
+    <doi:10.1109/MSP.2012.2235192>. Ported from the Python 'PyGSP'
+    library <https://pygsp.readthedocs.io/>, with core numerics
+    implemented in C++ via 'RcppArmadillo'.
 License: MIT + file LICENSE
 Encoding: UTF-8
+Language: en-US
 Depends: R (>= 4.0)
 Imports:
     methods,
     stats,
+    graphics,
+    grDevices,
+    utils,
     Matrix,
     Rcpp,
     FNN,
@@ -25,11 +38,11 @@ Suggests:
     knitr,
     rmarkdown,
     ggplot2,
-    plotly,
-    rgl,
     reticulate,
     bench,
-    pkgdown
+    pkgdown,
+    albersdown
+Additional_repositories: https://bbuchsbaum.r-universe.dev
 LinkingTo:
     Rcpp,
     RcppArmadillo
@@ -38,6 +51,6 @@ Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 VignetteBuilder: knitr
-URL: https://bbuchsbaum.github.io/rgsp/, https://github.com/bbuchsbaum/rgsp
-BugReports: https://github.com/bbuchsbaum/rgsp/issues
+URL: https://bbuchsbaum.github.io/graphsp/, https://github.com/bbuchsbaum/graphsp
+BugReports: https://github.com/bbuchsbaum/graphsp/issues
 Config/Needs/website: albersdown

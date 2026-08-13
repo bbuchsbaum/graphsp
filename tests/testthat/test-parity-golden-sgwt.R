@@ -62,7 +62,7 @@ test_that("Golden SGWT: band energies are plausible against PyGSP", {
   coeffs <- W$coeffs
   n_bands <- dim(coeffs)[2]
 
-  # Compute per-band energy in rgsp
+  # Compute per-band energy in graphsp
   band_energies_r <- numeric(n_bands)
   for (b in seq_len(n_bands)) {
     band_energies_r[b] <- sum(coeffs[, b, 1]^2)
@@ -75,7 +75,7 @@ test_that("Golden SGWT: band energies are plausible against PyGSP", {
   # Allow generous tolerance since scale selection may differ slightly
   expect_true(total_energy_r > 0,
               label = "SGWT total band energy is positive")
-  # Energy ratio may differ since rgsp and PyGSP use different default scales
+  # Energy ratio may differ since graphsp and PyGSP use different default scales
   # Just verify energy is positive and finite
   expect_true(is.finite(total_energy_r) && total_energy_r > 0,
               label = "SGWT band energy is finite and positive")

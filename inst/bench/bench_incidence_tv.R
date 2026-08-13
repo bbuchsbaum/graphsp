@@ -1,4 +1,4 @@
-# Incidence-based isotropic TV benchmark (rgsp)
+# Incidence-based isotropic TV benchmark (graphsp)
 #
 # Usage:
 #   Rscript inst/bench/bench_incidence_tv.R
@@ -6,7 +6,7 @@
 suppressPackageStartupMessages({
   library(bench)
   library(Matrix)
-  library(rgsp)
+  library(graphsp)
 })
 
 run_case <- function(n = 2048, lambda = 1, maxit = 80) {

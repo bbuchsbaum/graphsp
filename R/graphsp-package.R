@@ -1,9 +1,9 @@
-#' rgsp: Graph Signal Processing in R (Port of PyGSP)
+#' graphsp: Graph Signal Processing
 #'
 #' Core graph signal processing algorithms with C++ acceleration via RcppArmadillo.
 #'
 #' @keywords internal
-#' @useDynLib rgsp, .registration = TRUE
+#' @useDynLib graphsp, .registration = TRUE
 #' @importFrom Rcpp sourceCpp
 #' @import Matrix
 #' @import methods

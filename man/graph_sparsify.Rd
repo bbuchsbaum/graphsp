@@ -17,3 +17,7 @@ a new gsp_graph with small weights removed
 \description{
 Sparsify small weights (in-place threshold)
 }
+\examples{
+g <- graph_path(6)
+g2 <- graph_sparsify(g, tol = 1e-6)
+}

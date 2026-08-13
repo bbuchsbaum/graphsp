@@ -41,3 +41,8 @@ filtered signal (vector or matrix)
 \description{
 Apply a spectral kernel via Chebyshev approximation
 }
+\examples{
+g <- graph_path(6)
+signal <- as.numeric(1:6)
+filter_signal(g, signal, kernel_heat(2))
+}

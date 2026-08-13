@@ -17,3 +17,8 @@ reduced gsp_graph on |keep| nodes
 \description{
 Reduces a graph by eliminating a subset of nodes via Schur complement.
 }
+\examples{
+g <- graph_path(8)
+gr <- kron_reduction(g, keep = c(1, 3, 5, 7))
+gr$n
+}

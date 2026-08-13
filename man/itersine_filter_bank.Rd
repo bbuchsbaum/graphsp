@@ -19,3 +19,8 @@ list of \code{Nf} kernel functions
 \description{
 Port of \code{pygsp.filters.Itersine} as a list of kernel functions.
 }
+\examples{
+g <- graph_path(10)
+bank <- itersine_filter_bank(g, Nf = 4)
+length(bank)
+}

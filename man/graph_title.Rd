@@ -14,16 +14,15 @@ graph_title(title, subtitle = NULL, caption = NULL)
 \item{caption}{optional caption (appears at bottom)}
 }
 \value{
-ggplot2 labs object
+A ggplot2 labs object (as returned by \code{ggplot2::labs()}), to be
+added to a ggplot with \code{+}.
 }
 \description{
 Convenience function to add title and subtitle to graph plots.
 }
 \examples{
-\dontrun{
 g <- graph_sensor(50, seed = 42)
 g <- graph_set_coords(g, "spring")
 plot_graph(g) + graph_title("Sensor Network", "n = 50 nodes")
-}
 
 }

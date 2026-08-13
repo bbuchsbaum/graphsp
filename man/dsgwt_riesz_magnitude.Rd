@@ -16,6 +16,14 @@ array of node-wise magnitudes with dimensions (n_nodes x n_bands x n_signals)
 Computes the magnitude of directional coefficients at each node by
 aggregating edge coefficients via the incidence matrix.
 }
+\examples{
+g <- graph_path(8)
+signal <- rnorm(8)
+res <- dsgwt_riesz(g, signal, scales = c(1, 2), K = 15)
+mag <- dsgwt_riesz_magnitude(res)
+dim(mag)
+
+}
 \seealso{
 \code{\link[=dsgwt_riesz]{dsgwt_riesz()}}
 }

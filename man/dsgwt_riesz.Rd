@@ -46,6 +46,14 @@ Computes directional wavelet coefficients by applying the graph gradient
 to standard SGWT coefficients. This produces edge-based coefficients that
 capture directional structure in the signal.
 }
+\examples{
+g <- graph_path(8)
+signal <- rnorm(8)
+res <- dsgwt_riesz(g, signal, scales = c(1, 2), K = 15)
+dim(res$node_coeffs)
+dim(res$edge_coeffs)
+
+}
 \seealso{
 \code{\link[=dsgwt_riesz_magnitude]{dsgwt_riesz_magnitude()}}, \code{\link[=dsgwt_steer]{dsgwt_steer()}}, \code{\link[=sgwt]{sgwt()}}
 }

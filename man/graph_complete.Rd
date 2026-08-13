@@ -13,6 +13,12 @@ graph_complete(n, directed = FALSE, normalized = FALSE)
 
 \item{normalized}{logical; normalized Laplacian}
 }
+\value{
+a gsp_graph object
+}
 \description{
 Complete graph
+}
+\examples{
+g <- graph_complete(6)
 }

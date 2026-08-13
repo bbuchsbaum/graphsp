@@ -17,3 +17,7 @@ the largest eigenvalue
 \description{
 Estimate largest eigenvalue (spectral radius)
 }
+\examples{
+g <- graph_path(6)
+lambda_max(g)
+}

@@ -54,3 +54,7 @@ weights, inverse-distance weights, or a heat kernel with an optional
 bandwidth parameter. Uses \code{FNN::get.knn()} when available and falls back to a
 distance matrix for very small graphs.
 }
+\examples{
+coords <- cbind(runif(20), runif(20))
+g <- graph_knn(coords, k = 4, seed = 1)
+}

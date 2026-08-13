@@ -19,3 +19,7 @@ kernel function
 Half-cosine transition band kernel
 Smoothly transitions from 1 to 0 between low and high.
 }
+\examples{
+k <- kernel_half_cosine(low = 0.5, high = 2)
+k(c(0, 1, 2, 5))
+}

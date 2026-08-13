@@ -66,7 +66,7 @@ test_that("Golden Lanczos vs Chebyshev: both match PyGSP Chebyshev output", {
 
   y_cheby_r <- filter_signal(g, x, kernel_heat(t_rgsp), K = 30, lmax = lmax_py)
 
-  # rgsp Chebyshev should match PyGSP Chebyshev closely
+  # graphsp Chebyshev should match PyGSP Chebyshev closely
   expect_equal(as.numeric(y_cheby_r), ref$filtered_chebyshev_m30,
                tolerance = tol_filter_chebyshev)
 })

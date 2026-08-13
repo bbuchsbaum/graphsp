@@ -30,3 +30,9 @@ list with elements:
 Convenience wrapper that builds a randomized low-pass basis and projects
 node signals into that basis.
 }
+\examples{
+g <- graph_grid2d(6, 6)
+X <- matrix(rnorm(3 * g$n), nrow = 3)
+gc <- graph_compress(g, X, k = 4, seed = 1)
+dim(gc$basis)
+}

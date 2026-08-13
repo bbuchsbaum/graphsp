@@ -15,3 +15,7 @@ kernel function
 \description{
 Mexican hat-like kernel lambda * exp(-lambda / sigma)
 }
+\examples{
+k <- kernel_mexican_hat(sigma = 1)
+k(c(0, 1, 2, 5))
+}

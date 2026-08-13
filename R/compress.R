@@ -9,6 +9,8 @@
 #' @param m_probes number of probe vectors (columns)
 #' @param target_mb target memory in megabytes (default 300)
 #' @return integer block size (columns)
+#' @examples
+#' default_probe_block_cols(1000, 200)
 #' @export
 default_probe_block_cols <- function(n_nodes, m_probes, target_mb = 300) {
   stopifnot(n_nodes >= 1, m_probes >= 1, target_mb > 0)
@@ -52,6 +54,10 @@ default_probe_block_cols <- function(n_nodes, m_probes, target_mb = 300) {
 #'     \item{K}{Chebyshev order}
 #'     \item{block}{filtered probe block size used}
 #'   }
+#' @examples
+#' g <- graph_grid2d(6, 6)
+#' rb <- random_lowpass_basis(g, k = 4, seed = 1)
+#' dim(rb$loadings)
 #' @export
 random_lowpass_basis <- function(g, k,
                                  kernel = c("heat", "step"),
@@ -174,6 +180,11 @@ random_lowpass_basis <- function(g, k,
 #'     \item{loadings}{n_nodes x k basis matrix}
 #'     \item{lambdas}{Ritz eigenvalue estimates}
 #'   }
+#' @examples
+#' g <- graph_grid2d(6, 6)
+#' X <- matrix(rnorm(3 * g$n), nrow = 3)
+#' gc <- graph_compress(g, X, k = 4, seed = 1)
+#' dim(gc$basis)
 #' @export
 graph_compress <- function(g, X, k, block_rows = NULL, ...) {
   if (is.null(dim(X))) {

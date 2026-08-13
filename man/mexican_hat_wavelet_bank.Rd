@@ -21,3 +21,8 @@ list of kernel functions
 \description{
 Mexican-hat wavelet bank
 }
+\examples{
+g <- graph_path(10)
+bank <- mexican_hat_wavelet_bank(g, n_scales = 4)
+length(bank)
+}

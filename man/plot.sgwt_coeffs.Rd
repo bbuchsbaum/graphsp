@@ -11,10 +11,23 @@
 
 \item{signal_idx}{which signal to plot (default: 1)}
 
-\item{type}{"heatmap" (default), "energy", or "coeffs"}
+\item{type}{"energy" (default), "heatmap", or "coeffs"}
 
 \item{...}{additional arguments passed to plotting functions}
 }
+\value{
+the object \code{x}, invisibly. Called for its side effect of
+drawing a base R plot: a bar chart of energy per band (\code{type = "energy"}), a node-by-scale heatmap (\code{type = "heatmap"}), or a panel of
+per-band coefficient histograms (\code{type = "coeffs"}).
+}
 \description{
 Visualize the wavelet decomposition across scales.
+}
+\examples{
+g <- graph_path(8)
+signal <- rnorm(8)
+W <- sgwt(g, signal, scales = c(1, 2), K = 15)
+plot(W)
+plot(W, type = "heatmap")
+
 }

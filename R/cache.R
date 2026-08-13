@@ -3,6 +3,10 @@
 #' Invalidate cached spectra (eigenpairs, lambda_max, Chebyshev coeffs)
 #' @param g a gsp_graph object
 #' @return the graph with spectral cache cleared
+#' @examples
+#' g <- graph_path(5)
+#' lambda_max(g)
+#' g <- graph_cache_invalidate_spectra(g)
 #' @export
 graph_cache_invalidate_spectra <- function(g) {
   if (is.environment(g$cache)) {
@@ -22,6 +26,9 @@ graph_cache_invalidate_spectra <- function(g) {
 #' Invalidate cached Laplacians and degrees
 #' @param g a gsp_graph object
 #' @return the graph with structural cache cleared
+#' @examples
+#' g <- graph_path(5)
+#' g <- graph_cache_invalidate_struct(g)
 #' @export
 graph_cache_invalidate_struct <- function(g) {
   if (is.environment(g$cache)) {
@@ -45,6 +52,9 @@ graph_cache_invalidate_struct <- function(g) {
 #' modifying adjacency/weights.
 #' @param g a gsp_graph object
 #' @return the graph with caches cleared
+#' @examples
+#' g <- graph_path(5)
+#' g <- graph_invalidate_cache(g)
 #' @export
 graph_invalidate_cache <- function(g) {
   g <- graph_cache_invalidate_struct(g)
@@ -56,6 +66,8 @@ graph_invalidate_cache <- function(g) {
 
 #' Clear global Chebyshev coefficient cache
 #' @return NULL invisibly
+#' @examples
+#' cheby_cache_clear()
 #' @export
 cheby_cache_clear <- function() {
   rm(list = ls(envir = .cheby_cache), envir = .cheby_cache)
@@ -65,7 +77,7 @@ cheby_cache_clear <- function() {
 #' Validate signal dimensions against graph
 #' @param g graph
 #' @param signal vector or matrix
-#' @keywords internal
+#' @noRd
 validate_signal_dims <- function(g, signal) {
   n <- g$n
   if (is.null(dim(signal))) {

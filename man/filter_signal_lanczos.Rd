@@ -15,7 +15,15 @@ filter_signal_lanczos(g, signal, kernel, K = 30)
 
 \item{K}{Lanczos steps (<= n)}
 }
+\value{
+filtered signal (vector or matrix)
+}
 \description{
 Approximates f(L) x using a K-step Lanczos tridiagonal projection.
 Typically more accurate than Chebyshev for ill-conditioned spectra.
+}
+\examples{
+g <- graph_path(6)
+signal <- as.numeric(1:6)
+filter_signal_lanczos(g, signal, kernel_heat(2), K = 5)
 }

@@ -14,16 +14,15 @@ plot_signal(g, signal, ...)
 \item{...}{additional arguments passed to plot_graph}
 }
 \value{
-ggplot object
+A ggplot object showing the graph with signal values mapped to
+node color (see \code{\link[=plot_graph]{plot_graph()}}).
 }
 \description{
 Quick visualization of a signal on a graph. Wrapper around plot_graph.
 }
 \examples{
-\dontrun{
 g <- graph_sensor(100, seed = 42)
 signal <- rnorm(100)
 plot_signal(g, signal)
-}
 
 }

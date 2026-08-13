@@ -1,4 +1,4 @@
-The rgsp package is an R port of PyGSP (Python Graph Signal Processing),
+The graphsp package is an R port of PyGSP (Python Graph Signal Processing),
 originally developed at EPFL LTS2. The algorithms, filter designs, and
 graph constructions in this package are derived from PyGSP 0.6.1.
 

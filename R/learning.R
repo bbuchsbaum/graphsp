@@ -10,6 +10,11 @@
 #' @param tol solver tolerance
 #' @param maxit max iterations
 #' @param threads optional threads
+#' @return numeric vector (or matrix), same shape as `y`, with the Tikhonov-smoothed values
+#' @examples
+#' g <- graph_path(6)
+#' y <- c(1, 5, 2, 8, 3, 9)
+#' regression_tikhonov(g, y, tau = 0.5)
 #' @export
 regression_tikhonov <- function(g, y, tau, tol = 1e-6, maxit = 1000, threads = NULL) {
   tikhonov_smooth(g, y, tau = tau, tol = tol, maxit = maxit, threads = threads)
@@ -26,6 +31,10 @@ regression_tikhonov <- function(g, y, tau, tol = 1e-6, maxit = 1000, threads = N
 #' @param maxit max iterations
 #' @param threads optional threads
 #' @return matrix of smoothed class scores (n x K)
+#' @examples
+#' g <- graph_path(6)
+#' labels <- c(1, 1, 1, 2, 2, 2)
+#' classification_tikhonov(g, labels, tau = 0.5)
 #' @export
 classification_tikhonov <- function(g, labels, tau, tol = 1e-6, maxit = 1000, threads = NULL) {
   lab <- labels
@@ -65,6 +74,10 @@ classification_tikhonov <- function(g, labels, tau, tol = 1e-6, maxit = 1000, th
 #' @param step optional step size; if `NULL`, uses `0.5/(1 + tau*lmax)`
 #'
 #' @return matrix of class logits (n x K) with rows summing to 1 and non-negative
+#' @examples
+#' g <- graph_path(6)
+#' y <- c(1, NA, NA, 2, NA, NA)
+#' classification_tikhonov_simplex(g, y, tau = 0.1, maxit = 20)
 #' @export
 classification_tikhonov_simplex <- function(g,
                                             y,

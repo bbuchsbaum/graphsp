@@ -107,6 +107,10 @@
 #'   Spielman–Srivastava-inspired heuristic `q ~ 0.16 * n * log(n) / epsilon^2`.
 #'
 #' @return A new `gsp_graph` with a sparser adjacency.
+#' @examples
+#' g <- graph_grid2d(5, 5)
+#' gs <- graph_sparsify_spectral(g, epsilon = 0.5, seed = 1)
+#' gs$n
 #' @export
 graph_sparsify_spectral <- function(g,
                                     epsilon,

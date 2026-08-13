@@ -1,6 +1,6 @@
 is_tree_graph <- function(g) {
-  e <- length(rgsp:::.edge_list_undirected(g$adjacency)$w)
-  isTRUE(e == (g$n - 1L)) && isTRUE(rgsp:::.graph_is_connected(g$adjacency))
+  e <- length(graphsp:::.edge_list_undirected(g$adjacency)$w)
+  isTRUE(e == (g$n - 1L)) && isTRUE(graphsp:::.graph_is_connected(g$adjacency))
 }
 
 test_that("tree_multiresolution coarsens a path graph", {

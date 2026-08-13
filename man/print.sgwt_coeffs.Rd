@@ -11,6 +11,17 @@
 
 \item{...}{ignored}
 }
+\value{
+the object \code{x}, invisibly. Called for the side effect of
+printing a summary of the transform to the console.
+}
 \description{
 Print SGWT Coefficients
+}
+\examples{
+g <- graph_path(8)
+signal <- rnorm(8)
+W <- sgwt(g, signal, scales = c(1, 2), K = 15)
+print(W)
+
 }

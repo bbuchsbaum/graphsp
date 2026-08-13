@@ -17,6 +17,12 @@ graph_erdos_renyi(n, p, directed = FALSE, seed = NULL, normalized = FALSE)
 
 \item{normalized}{logical; use normalized Laplacian}
 }
+\value{
+a gsp_graph object
+}
 \description{
 Erdos-Renyi G(n,p) random graph
+}
+\examples{
+g <- graph_erdos_renyi(15, p = 0.3, seed = 1)
 }

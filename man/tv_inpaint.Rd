@@ -21,6 +21,14 @@ tv_inpaint(g, y, lambda, maxit = 300, tau = 0.5, sigma = 0.5, tol = 1e-06)
 
 \item{tol}{stopping tolerance}
 }
+\value{
+numeric vector of length \code{g$n} with missing entries filled in via TV inpainting
+}
 \description{
 TV-based inpainting (missing entries) using primal-dual prox
+}
+\examples{
+g <- graph_path(6)
+y <- c(1, NA, 3, NA, 5, 6)
+tv_inpaint(g, y, lambda = 0.1, maxit = 2)
 }

@@ -1,10 +1,10 @@
-url: https://bbuchsbaum.github.io/rgsp/
+url: https://bbuchsbaum.github.io/graphsp/
 template:
   bootstrap: 5
   bootswatch: flatly
   package: albersdown
 home:
-  title: rgsp
+  title: graphsp
   description: Graph Signal Processing in R (PyGSP port)
 navbar:
   structure:
@@ -20,7 +20,7 @@ navbar:
     github:
       icon: fa-github
       aria-label: GitHub
-      href: https://github.com/bbuchsbaum/rgsp
+      href: https://github.com/bbuchsbaum/graphsp
 reference:
 - title: Graph Construction
   desc: Create and manipulate graphs
@@ -215,5 +215,7 @@ articles:
   contents:
   - filters
   - optimization
+  - directional-wavelets
+  - benchmarks
 news:
   one_page: yes

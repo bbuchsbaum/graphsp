@@ -25,3 +25,8 @@ list of filtered signals, one per scale
 \description{
 Compute heat wavelet transform
 }
+\examples{
+g <- graph_path(6)
+signal <- as.numeric(1:6)
+wavelet_heat_transform(g, signal, scales = c(1, 2, 4))
+}

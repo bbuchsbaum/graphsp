@@ -45,3 +45,11 @@ object of class \code{dsgwt_steer} or \code{dsgwt_riesz}
 Build a k-NN graph from coordinates and apply directional graph wavelets
 (steered Laplacians or Riesz/gradient) in one call.
 }
+\examples{
+coords <- cbind(runif(15), runif(15))
+signal <- rnorm(15)
+res <- directional_wavelet_knn(coords, signal, method = "riesz",
+                               k = 4, scales = c(1, 2), K = 15)
+dim(res$node_coeffs)
+
+}

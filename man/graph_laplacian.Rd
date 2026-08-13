@@ -17,3 +17,7 @@ sparse Laplacian matrix
 \description{
 Get (and cache) Laplacian.
 }
+\examples{
+g <- graph_path(6)
+L <- graph_laplacian(g)
+}

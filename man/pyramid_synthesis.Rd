@@ -15,3 +15,8 @@ reconstructed signal
 \description{
 Pyramid synthesis (reconstruction) from coarse/detail
 }
+\examples{
+g <- graph_path(8)
+pa <- pyramid_analysis(g, signal = 1:8)
+pyramid_synthesis(pa)
+}

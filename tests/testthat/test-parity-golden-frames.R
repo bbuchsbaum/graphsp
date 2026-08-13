@@ -26,7 +26,7 @@ test_that("Golden Regular tight frame: bounds close to 1", {
   expect_true(entry$B < 1.1)
   expect_true(entry$B / entry$A < 1.2)
 
-  # rgsp tight_frame_regular should also be tight
+  # graphsp tight_frame_regular should also be tight
   g <- graph_ring(16)
   bank <- tight_frame_regular(lambda_max(g))
   eig <- graph_eigenpairs(g)

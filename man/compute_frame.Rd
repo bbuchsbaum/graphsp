@@ -35,3 +35,11 @@ list with elements diag (length n), A, B, method
 \description{
 Compute frame diagonal via Hutchinson or exact eigendecomposition
 }
+\examples{
+g <- graph_path(8)
+kernels <- list(kernel_heat(1), kernel_heat(2))
+fr <- compute_frame(g, kernels, method = "exact")
+fr$A
+fr$B
+
+}

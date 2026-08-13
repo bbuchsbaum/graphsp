@@ -17,3 +17,11 @@ matrix of coefficients (n_nodes x n_signals)
 \description{
 Extract SGWT Coefficients at a Specific Scale
 }
+\examples{
+g <- graph_path(8)
+X <- matrix(rnorm(8 * 2), nrow = 8)
+W <- sgwt(g, X, scales = c(1, 2), K = 15)
+coeffs_scale1 <- sgwt_coeffs_at_scale(W, scale = 1)
+dim(coeffs_scale1)
+
+}

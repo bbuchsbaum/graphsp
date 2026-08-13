@@ -30,13 +30,13 @@ plot_filter_response(
 \item{title}{plot title}
 }
 \value{
-ggplot object
+A ggplot object showing the spectral response curve(s) of the
+given kernel(s) over \verb{[0, lmax]}.
 }
 \description{
 Visualize the spectral response of filter kernels.
 }
 \examples{
-\dontrun{
 # Single kernel
 plot_filter_response(kernel_heat(1), lmax = 4)
 
@@ -44,6 +44,5 @@ plot_filter_response(kernel_heat(1), lmax = 4)
 g <- graph_ring(20)
 bank <- mexican_hat_wavelet_bank(g, n_scales = 4)
 plot_filter_response(bank, lmax = lambda_max(g), show_sum = TRUE)
-}
 
 }

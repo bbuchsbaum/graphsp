@@ -12,7 +12,7 @@ load_golden <- function(filename) {
 
   # During R CMD check, system.file works; during devtools::test, try inst/ directly
 
-  path <- system.file("extdata", "parity", filename, package = "rgsp")
+  path <- system.file("extdata", "parity", filename, package = "graphsp")
   if (path == "") {
     # Fallback for devtools::test
     path <- file.path("../../inst/extdata/parity", filename)
@@ -25,6 +25,7 @@ load_golden <- function(filename) {
 
 #' Skip test if golden file is missing
 skip_if_no_golden <- function(filename) {
+  testthat::skip_if_not_installed("jsonlite")
   ref <- load_golden(filename)
   if (is.null(ref)) {
     testthat::skip(paste0("Golden file not found: ", filename))
@@ -33,20 +34,20 @@ skip_if_no_golden <- function(filename) {
 }
 
 # ---------------------------------------------------------------------------
-# API mapping functions (PyGSP -> rgsp)
+# API mapping functions (PyGSP -> graphsp)
 # ---------------------------------------------------------------------------
 
-#' Convert PyGSP heat scale to rgsp t parameter
+#' Convert PyGSP heat scale to graphsp t parameter
 #' PyGSP: exp(-scale * lambda / lmax)
-#' rgsp:  exp(-t * lambda)
+#' graphsp:  exp(-t * lambda)
 #' Therefore: t = scale / lmax
 pygsp_heat_to_rgsp <- function(scale, lmax) {
   scale / lmax
 }
 
-#' Convert PyGSP MexicanHat scale to rgsp sigma
+#' Convert PyGSP MexicanHat scale to graphsp sigma
 #' PyGSP bandpass: scale * x * exp(-scale * x)
-#' rgsp:           x * exp(-x / sigma)
+#' graphsp:           x * exp(-x / sigma)
 #' Matching: sigma = 1 / scale
 pygsp_mexhat_scale_to_rgsp_sigma <- function(scale) {
   1 / scale
@@ -105,7 +106,7 @@ expect_abs_sorted_equal <- function(actual, expected, tolerance = 1e-10) {
 }
 
 # ---------------------------------------------------------------------------
-# Graph constructor mapping (name -> rgsp constructor)
+# Graph constructor mapping (name -> graphsp constructor)
 # ---------------------------------------------------------------------------
 
 golden_graph_constructors <- list(

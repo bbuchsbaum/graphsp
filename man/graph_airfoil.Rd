@@ -15,3 +15,6 @@ a \code{gsp_graph} with \code{coords}
 \description{
 Airfoil graph (PyGSP dataset)
 }
+\examples{
+g <- graph_airfoil()
+}

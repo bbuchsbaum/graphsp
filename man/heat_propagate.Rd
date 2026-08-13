@@ -23,3 +23,9 @@ filtered signal(s), or list if multiple times
 \description{
 Heat diffusion of a signal for one or multiple times
 }
+\examples{
+g <- graph_path(6)
+signal <- as.numeric(1:6)
+heat_propagate(g, signal, t = 2)
+heat_propagate(g, signal, t = c(1, 2))
+}

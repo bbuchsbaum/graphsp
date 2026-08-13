@@ -19,3 +19,8 @@ matrix of size m x m_signals (or vector length m) with edge gradients
 \description{
 Computes weighted edge differences using the oriented incidence matrix.
 }
+\examples{
+g <- graph_path(4)
+signal <- c(1, 2, 4, 8)
+grad(g, signal)
+}

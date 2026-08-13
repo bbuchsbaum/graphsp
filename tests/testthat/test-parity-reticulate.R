@@ -1,7 +1,8 @@
 # Golden-value parity tests against PyGSP (requires reticulate + PyGSP)
-# These tests validate that rgsp produces numerically equivalent results to PyGSP
+# These tests validate that graphsp produces numerically equivalent results to PyGSP
 
 skip_if_no_pygsp <- function() {
+  testthat::skip_on_cran()
   if (!requireNamespace("reticulate", quietly = TRUE)) {
     testthat::skip("reticulate not installed")
   }
@@ -178,7 +179,7 @@ test_that("Torus graph: eigenvalue count and range match PyGSP", {
   g_py$compute_fourier_basis()
   lam_py <- sort(as.numeric(g_py$e))
 
-  # rgsp uses graph_grid2d with periodic=TRUE for torus
+  # graphsp uses graph_grid2d with periodic=TRUE for torus
   g_r <- graph_grid2d(4, 5, periodic = TRUE)
   lam_r <- sort(graph_eigenpairs(g_r)$values)
 
@@ -206,7 +207,7 @@ test_that("GFT matches PyGSP", {
   # PyGSP GFT
   gft_py <- as.numeric(g_py$gft(x_py))
 
-  # rgsp GFT
+  # graphsp GFT
   g_r <- graph_ring(8)
   gft_r <- gft(g_r, x)
 
@@ -229,7 +230,7 @@ test_that("IGFT inverts GFT correctly (matches PyGSP round-trip)", {
   gft_py <- g_py$gft(x_py)
   rec_py <- as.numeric(g_py$igft(gft_py))
 
-  # rgsp round-trip
+  # graphsp round-trip
   g_r <- graph_grid2d(3, 3)
   gft_r <- gft(g_r, x)
   rec_r <- igft(g_r, gft_r)
@@ -361,7 +362,7 @@ test_that("Mexican hat wavelet bands match PyGSP up to the known scale factor", 
   g_r <- graph_ring(20)
   eig <- graph_eigenpairs(g_r)
 
-  # PyGSP includes a lowpass scaling function in column 1. rgsp's Mexican hat
+  # PyGSP includes a lowpass scaling function in column 1. graphsp's Mexican hat
   # helper exposes only the wavelet bands, which match PyGSP columns 2:(Nf+1)
   # up to the known multiplicative scale factor.
   expect_equal(ncol(coeffs_py), length(scales_py) + 1L)
@@ -393,7 +394,7 @@ test_that("Meyer wavelet bank: band count matches PyGSP", {
   n_bands_py <- ncol(as.matrix(coeffs_py))
 
   g_r <- graph_path(16)
-  # PyGSP Nf includes the scaling function; rgsp n_scales is just wavelet scales
+  # PyGSP Nf includes the scaling function; graphsp n_scales is just wavelet scales
   bank_r <- meyer_wavelet_bank(g_r, n_scales = Nf - 1L, lmax = lambda_max(g_r))
 
   expect_equal(length(bank_r), n_bands_py)
@@ -508,7 +509,7 @@ test_that("Tikhonov smoothing: output is smoother than input", {
   mask_py <- py$np$ones(g_py$N, dtype = "bool")
   y_py <- as.numeric(learning$regression_tikhonov(g_py, x_py, mask_py, tau))
 
-  # rgsp Tikhonov
+  # graphsp Tikhonov
   g_r <- graph_ring(20)
   y_r <- tikhonov_smooth(g_r, x, tau = tau)
 
@@ -625,7 +626,7 @@ test_that("Heat filter exact method matches PyGSP closely", {
   # PyGSP exact filtering
   y_py <- as.numeric(filt_py$filter(py$np$array(x), method = "exact"))
 
-  # rgsp exact filtering with mapped parameter
+  # graphsp exact filtering with mapped parameter
   g_r <- graph_ring(12)
   lmax_py <- as.numeric(g_py$lmax)
   t_rgsp <- scale / lmax_py

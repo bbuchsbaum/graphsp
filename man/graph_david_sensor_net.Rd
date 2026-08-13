@@ -20,3 +20,6 @@ a \code{gsp_graph} with \code{coords}
 For \code{N = 64} and \code{N = 500}, loads the precomputed dataset graphs.
 Otherwise, generates a random sensor graph using the PyGSP heuristic.
 }
+\examples{
+g <- graph_david_sensor_net()
+}

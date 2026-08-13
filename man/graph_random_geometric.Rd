@@ -21,3 +21,6 @@ a gsp_graph object
 \description{
 Random geometric graph in 2D (unit square)
 }
+\examples{
+g <- graph_random_geometric(20, radius = 0.3, seed = 1)
+}

@@ -1,0 +1,159 @@
+---
+title: "Benchmarking graphsp on Your Graphs"
+output:
+  rmarkdown::html_vignette:
+    toc: yes
+    toc_depth: 2
+    css: albers.css
+    includes:
+      in_header: albers-header.html
+params:
+  family: red
+  preset: homage
+resource_files:
+- albers.css
+- albers.js
+- albers-header.html
+vignette: |
+  %\VignetteIndexEntry{Benchmarking graphsp on Your Graphs}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  message = FALSE,
+  warning = FALSE
+)
+
+library(graphsp)
+
+set.seed(42)
+```
+
+```{r albers-classes, echo=FALSE, results='asis'}
+cat(sprintf(
+  paste0(
+    '<script>document.addEventListener("DOMContentLoaded",function(){',
+    'document.body.classList.remove("palette-red","palette-lapis","palette-ochre","palette-teal","palette-green","palette-violet","preset-homage","preset-study","preset-structural","preset-adobe","preset-midnight");',
+    'document.body.classList.add("palette-%s","preset-%s");',
+    '});</script>'
+  ),
+  params$family,
+  params$preset
+))
+```
+
+Graph-processing performance depends on the graph structure, approximation order, number of signals, BLAS library, and cache state. A timing copied from another machine rarely answers the question you actually have: which method is fast enough for your graph and accuracy target?
+
+This vignette shows a small, reproducible timing workflow. It does not publish a permanent leaderboard; it gives you measurements you can rerun in the environment that matters.
+
+## What should you record?
+
+Keep the graph, signal shape, approximation order, thread setting, and cache state fixed when comparing methods. Start with a representative sparse graph rather than a tiny graph whose setup overhead dominates the result.
+
+```{r benchmark-input}
+g <- graph_grid2d(16, 16, normalized = FALSE)
+x <- matrix(rnorm(g$n * 4), nrow = g$n)
+heat <- kernel_heat(1)
+```
+
+## How do two approximation paths compare locally?
+
+Warm each path once, then take several measurements. `check = FALSE` is intentional because Chebyshev and Lanczos are different approximations to the same filter and need not be bit-for-bit identical.
+
+```{r benchmark-filter-paths}
+invisible(filter_signal(g, x, heat, K = 20, strategy = "cheby"))
+invisible(filter_signal_lanczos(g, x, heat, K = 20))
+
+timings <- bench::mark(
+  chebyshev = filter_signal(g, x, heat, K = 20, strategy = "cheby"),
+  lanczos = filter_signal_lanczos(g, x, heat, K = 20),
+  iterations = 5,
+  check = FALSE,
+  memory = FALSE
+)
+```
+
+```{r benchmark-summary}
+timing_summary <- data.frame(
+  method = as.character(timings$expression),
+  median_ms = as.numeric(timings$median) * 1000,
+  iterations = timings$n_itr
+)
+knitr::kable(timing_summary, digits = 3)
+```
+
+```{r validate-benchmark, include=FALSE}
+stopifnot(
+  nrow(timing_summary) == 2L,
+  all(is.finite(timing_summary$median_ms)),
+  all(timing_summary$median_ms > 0),
+  all(timing_summary$iterations > 0)
+)
+```
+
+Treat the result as a local observation. Repeat with your real graph sizes and raise `iterations` until the medians are stable enough for the decision you need to make.
+
+## Which package scripts should you run?
+
+The installed package includes benchmark drivers under `inst/bench`. The quick suite is suitable for a smoke check; the individual scripts expose graph sizes and repetition counts for more serious measurements.
+
+```{r locate-benchmarks}
+bench_dir <- system.file("bench", package = "graphsp")
+sort(basename(list.files(bench_dir, pattern = "^bench_.*[.]R$")))
+```
+
+```{r validate-benchmark-files, include=FALSE}
+required_scripts <- c(
+  "bench_all.R",
+  "bench_chebyshev.R",
+  "bench_directional_cache_hits.R",
+  "bench_directional_smoke.R",
+  "bench_gft.R",
+  "bench_wavelets.R"
+)
+stopifnot(all(required_scripts %in% basename(list.files(bench_dir))))
+```
+
+Run the quick suite from a shell:
+
+```{r run-quick-suite, eval=FALSE}
+system2("Rscript", c(file.path(bench_dir, "bench_all.R"), "--quick"))
+```
+
+For directional transforms, run the smoke benchmark and cache diagnostic separately:
+
+```{r run-directional-suite, eval=FALSE}
+system2("Rscript", file.path(bench_dir, "bench_directional_smoke.R"))
+system2("Rscript", file.path(bench_dir, "bench_directional_cache_hits.R"))
+```
+
+## How should you interpret cache-sensitive timings?
+
+`graph_eigenpairs()` and `lambda_max()` cache graph-specific spectral work. Chebyshev coefficients are cached by filter design. Decide whether your workload is cold-cache, warm-cache, or mixed, then measure that workload explicitly:
+
+- For cold-cache latency, construct a fresh graph or clear caches before every measured call.
+- For a repeated pipeline, warm the graph and filter once before measuring.
+- For directional SGWT, increase the direction count without clearing the Chebyshev cache; the number of coefficient-cache entries should stay fixed.
+
+Do not clear caches inside a benchmark expression unless cache invalidation is itself what you intend to time.
+
+## When should memory change the design?
+
+Directional coefficients require $8nBDS$ bytes for $n$ nodes, $B$ bands, $D$ directions, and $S$ signals. Before timing a large job, compute this output lower bound. Use `memory_saving = TRUE` when intermediate arrays are a concern, and batch the job when the final coefficient array itself approaches your memory budget. `vignette("directional-wavelets")` gives concrete thresholds and a calculator.
+
+## What counts as a useful benchmark result?
+
+Record enough context to reproduce the number:
+
+- package version and Git revision;
+- R version, operating system, compiler, and BLAS/LAPACK provider;
+- graph type, node count, and edge count;
+- number of signals, bands, directions, and approximation order;
+- thread settings and whether caches were warm;
+- median and variability, not only the fastest iteration.
+
+That record turns a transient timing into evidence you can compare after an optimization or dependency change.

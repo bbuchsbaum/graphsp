@@ -19,3 +19,8 @@ list of kernel functions
 \description{
 Meyer wavelet bank (lowpass + bandpasses)
 }
+\examples{
+g <- graph_path(10)
+bank <- meyer_wavelet_bank(g, n_scales = 4)
+length(bank)
+}

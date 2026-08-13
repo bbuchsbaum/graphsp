@@ -19,3 +19,8 @@ list of \code{Nf} kernel functions (scaling + wavelets)
 \description{
 Port of \code{pygsp.filters.SimpleTight} as a list of kernel functions.
 }
+\examples{
+g <- graph_path(10)
+bank <- simpletight_filter_bank(g, Nf = 4)
+length(bank)
+}

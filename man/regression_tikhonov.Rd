@@ -19,6 +19,14 @@ regression_tikhonov(g, y, tau, tol = 1e-06, maxit = 1000, threads = NULL)
 
 \item{threads}{optional threads}
 }
+\value{
+numeric vector (or matrix), same shape as \code{y}, with the Tikhonov-smoothed values
+}
 \description{
 Solves min_x 0.5||y - x||^2 + tau x^T L x
+}
+\examples{
+g <- graph_path(6)
+y <- c(1, 5, 2, 8, 3, 9)
+regression_tikhonov(g, y, tau = 0.5)
 }

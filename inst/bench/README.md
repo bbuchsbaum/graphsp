@@ -1,6 +1,6 @@
-# rgsp Benchmarks
+# graphsp Benchmarks
 
-This directory contains benchmark scripts for measuring rgsp performance and comparing against PyGSP.
+This directory contains benchmark scripts for measuring graphsp performance and comparing against PyGSP.
 
 ## Benchmark Scripts
 
@@ -15,6 +15,8 @@ This directory contains benchmark scripts for measuring rgsp performance and com
 | `bench_tv.R` | Total variation optimization benchmarks |
 | `bench_pygsp_compare.R` | Side-by-side timing vs PyGSP for ring/path/grid structured cases |
 | `bench_sparsify_spectral.R` | Spectral sparsification + downstream speedup benchmark |
+| `bench_directional_smoke.R` | Directional SGWT scaling and output-size smoke benchmark |
+| `bench_directional_cache_hits.R` | Verify that direction count does not multiply Chebyshev cache entries |
 
 ## Running Benchmarks
 
@@ -48,6 +50,10 @@ Rscript inst/bench/bench_wavelets.R
 
 # Thread scaling benchmarks
 Rscript inst/bench/bench_threads.R
+
+# Directional transform scaling and cache behavior
+Rscript inst/bench/bench_directional_smoke.R
+Rscript inst/bench/bench_directional_cache_hits.R
 ```
 
 ## Comparing with PyGSP
@@ -84,9 +90,9 @@ measured results on the machine and toolchain you actually care about.
 
 The PyGSP comparison script now includes structured heat-filter cases for:
 
-- `ring`, where `rgsp` can use an FFT-based exact path,
-- `path`, where `rgsp` can use a DCT/FFT-based exact path,
-- non-periodic `grid2d`, where `rgsp` can use a separable exact path,
+- `ring`, where `graphsp` can use an FFT-based exact path,
+- `path`, where `graphsp` can use a DCT/FFT-based exact path,
+- non-periodic `grid2d`, where `graphsp` can use a separable exact path,
 - generic `sensor`, `random_geometric`, and `sbm` graphs, all built from the exact same sparse adjacency in both libraries.
 
 The benchmark output now includes `rgsp_mad_ms` and `pygsp_mad_ms` columns so
@@ -96,7 +102,7 @@ you can distinguish a real speed gap from timer noise.
 
 ### BLAS Provider
 
-rgsp uses RcppArmadillo which leverages your system's BLAS implementation. For best performance:
+graphsp uses RcppArmadillo which leverages your system's BLAS implementation. For best performance:
 
 - **macOS**: Uses Accelerate framework by default (excellent performance)
 - **Linux**: Install OpenBLAS or Intel MKL
@@ -119,7 +125,7 @@ RhpcBLASctl::omp_set_num_threads(4)
 
 ### Caching
 
-rgsp caches:
+graphsp caches:
 - Graph eigenpairs (for GFT/IGFT)
 - Chebyshev coefficients (for filtering)
 
@@ -129,6 +135,25 @@ Clear caches with:
 graph_cache_clear()
 cheby_cache_clear()
 ```
+
+### Directional transforms
+
+For `dsgwt_steer()`, the coefficient array alone occupies
+`8 * nodes * bands * directions * signals` bytes. Runtime grows approximately
+linearly with the number of directions when the graph, band count, signal count,
+and Chebyshev order stay fixed. As a practical planning rule:
+
+- below about 250 MiB of coefficient output, the default path is usually comfortable;
+- from 250 MiB to 1 GiB, use `memory_saving = TRUE` and monitor the process;
+- above 1 GiB, batch signals or directions because the final output itself is large.
+
+These are operational thresholds, not hard package limits. The memory-saving path
+reduces intermediate allocations but does not shrink the returned coefficient array.
+
+Directional filters use Laplacian eigenvalues as graph frequencies. There is no
+automatic lambda-to-spatial-frequency conversion. Such a mapping is experimental
+and should only be attempted for an explicitly tagged regular grid with a validated
+Laplacian convention; it is not meaningful for a generic irregular graph.
 
 ## CI Integration
 

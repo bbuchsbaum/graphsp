@@ -36,7 +36,7 @@ trim_cheby_coeffs <- function(coeffs, rel_tol = 1e-12, abs_tol = 1e-14) {
 #' @param K polynomial order (>=1)
 #' @param lmax spectral radius
 #' @param M oversampling points (default 2*K)
-#' @keywords internal
+#' @noRd
 cheby_coeffs <- function(kernel, K, lmax, M = NULL, jackson = FALSE, cache = TRUE) {
   stopifnot(K >= 1, lmax > 0)
   M <- M %||% (2 * K)
@@ -82,6 +82,9 @@ jackson_weights <- function(K) {
 #' Heat kernel exp(-t * lambda)
 #' @param t diffusion time
 #' @return kernel function
+#' @examples
+#' k <- kernel_heat(t = 2)
+#' k(c(0, 1, 2, 5))
 #' @export
 kernel_heat <- function(t) {
   force(t)
@@ -92,6 +95,9 @@ kernel_heat <- function(t) {
 #' @param alpha scale parameter
 #' @param beta shape parameter
 #' @return kernel function
+#' @examples
+#' k <- kernel_exponential(alpha = 1, beta = 1)
+#' k(c(0, 1, 2, 5))
 #' @export
 kernel_exponential <- function(alpha = 1, beta = 1) {
   force(alpha); force(beta)
@@ -101,6 +107,9 @@ kernel_exponential <- function(alpha = 1, beta = 1) {
 #' Mexican hat-like kernel lambda * exp(-lambda / sigma)
 #' @param sigma scale parameter
 #' @return kernel function
+#' @examples
+#' k <- kernel_mexican_hat(sigma = 1)
+#' k(c(0, 1, 2, 5))
 #' @export
 kernel_mexican_hat <- function(sigma = 1) {
   force(sigma)
@@ -111,6 +120,9 @@ kernel_mexican_hat <- function(sigma = 1) {
 #' @param mu center frequency
 #' @param sigma bandwidth
 #' @return kernel function
+#' @examples
+#' k <- kernel_gabor(mu = 1, sigma = 0.5)
+#' k(c(0, 1, 2, 5))
 #' @export
 kernel_gabor <- function(mu, sigma) {
   force(mu); force(sigma)
@@ -121,6 +133,9 @@ kernel_gabor <- function(mu, sigma) {
 #' @param low lower cutoff frequency
 #' @param high upper cutoff frequency
 #' @return kernel function
+#' @examples
+#' k <- kernel_rectangle(low = 0.5, high = 2)
+#' k(c(0, 1, 2, 5))
 #' @export
 kernel_rectangle <- function(low, high) {
   force(low); force(high)
@@ -132,6 +147,9 @@ kernel_rectangle <- function(low, high) {
 #' @param low lower cutoff frequency
 #' @param high upper cutoff frequency
 #' @return kernel function
+#' @examples
+#' k <- kernel_half_cosine(low = 0.5, high = 2)
+#' k(c(0, 1, 2, 5))
 #' @export
 kernel_half_cosine <- function(low, high) {
   force(low); force(high)
@@ -148,6 +166,10 @@ kernel_half_cosine <- function(low, high) {
 #' Uses half-cosine for transition; lowpass to band to highpass coverage.
 #' @param low lower cutoff
 #' @param high upper cutoff
+#' @return kernel function
+#' @examples
+#' k <- kernel_tight_band(low = 0.5, high = 2)
+#' k(c(0, 1, 2, 5))
 #' @export
 kernel_tight_band <- function(low, high) {
   force(low); force(high)
@@ -166,6 +188,10 @@ kernel_tight_band <- function(low, high) {
 #' Wave (cosine) kernel for wave equation propagation
 #' h(lambda) = cos(t * sqrt(lambda))
 #' @param t time parameter
+#' @return kernel function
+#' @examples
+#' k <- kernel_wave(t = 1)
+#' k(c(0, 1, 2, 5))
 #' @export
 kernel_wave <- function(t) {
   force(t)
@@ -176,6 +202,10 @@ kernel_wave <- function(t) {
 #' Smooth Meyer-like kernel (transition band)
 #' @param low low cutoff
 #' @param high high cutoff
+#' @return kernel function
+#' @examples
+#' k <- kernel_meyer(low = 0.5, high = 2)
+#' k(c(0, 1, 2, 5))
 #' @export
 kernel_meyer <- function(low, high) {
   force(low); force(high)
@@ -203,6 +233,10 @@ kernel_meyer <- function(low, high) {
 #' @param lmax spectral radius
 #' @param n_scales number of scales (if scales is NULL or a graph)
 #' @return list of kernel functions
+#' @examples
+#' g <- graph_path(10)
+#' bank <- meyer_wavelet_bank(g, n_scales = 4)
+#' length(bank)
 #' @export
 meyer_wavelet_bank <- function(scales = NULL, lmax = NULL, n_scales = NULL) {
   # Accept a graph for convenience
@@ -239,6 +273,10 @@ meyer_wavelet_bank <- function(scales = NULL, lmax = NULL, n_scales = NULL) {
 #' @param lmax spectral radius
 #' @param lpfactor factor for low-frequency bound
 #' @return list of kernel functions
+#' @examples
+#' g <- graph_path(10)
+#' bank <- mexican_hat_wavelet_bank(g, n_scales = 4)
+#' length(bank)
 #' @export
 mexican_hat_wavelet_bank <- function(scales, n_scales = NULL, lmax = NULL, lpfactor = 20) {
   # Allow calling with a graph for PyGSP parity: mexican_hat_wavelet_bank(g, n_scales)
@@ -264,7 +302,7 @@ mexican_hat_wavelet_bank <- function(scales, n_scales = NULL, lmax = NULL, lpfac
 #' @param n_scales number of scales
 #' @param t1 lower kernel support parameter
 #' @param t2 upper kernel support parameter
-#' @keywords internal
+#' @noRd
 compute_log_scales <- function(lmin, lmax, n_scales, t1 = 1, t2 = 2) {
   stopifnot(lmin > 0, lmax > 0, n_scales >= 1)
   scale_min <- t1 / lmax
@@ -281,6 +319,10 @@ compute_log_scales <- function(lmin, lmax, n_scales, t1 = 1, t2 = 2) {
 #' @param lpfactor low-pass factor (default 20)
 #' @param scales optional vector of scales (length `Nf-1`)
 #' @return list of `Nf` kernel functions (lowpass + wavelets)
+#' @examples
+#' g <- graph_path(10)
+#' bank <- abspline_filter_bank(g, Nf = 4)
+#' length(bank)
 #' @export
 abspline_filter_bank <- function(lmax, Nf = 6, lpfactor = 20, scales = NULL) {
   if (inherits(lmax, "gsp_graph")) {
@@ -367,6 +409,10 @@ abspline_filter_bank <- function(lmax, Nf = 6, lpfactor = 20, scales = NULL) {
 #' @param Nf number of filters from 0..lmax (default 6)
 #' @param overlap overlap parameter (default 2)
 #' @return list of `Nf` kernel functions
+#' @examples
+#' g <- graph_path(10)
+#' bank <- itersine_filter_bank(g, Nf = 4)
+#' length(bank)
 #' @export
 itersine_filter_bank <- function(lmax, Nf = 6, overlap = 2) {
   if (inherits(lmax, "gsp_graph")) {
@@ -411,6 +457,10 @@ itersine_filter_bank <- function(lmax, Nf = 6, overlap = 2) {
 #' @param Nf number of filters covering `[0, lmax]` (default 6)
 #' @param scales optional scales (length `Nf-1`)
 #' @return list of `Nf` kernel functions (scaling + wavelets)
+#' @examples
+#' g <- graph_path(10)
+#' bank <- simpletight_filter_bank(g, Nf = 4)
+#' length(bank)
 #' @export
 simpletight_filter_bank <- function(lmax, Nf = 6, scales = NULL) {
   if (inherits(lmax, "gsp_graph")) {
@@ -472,6 +522,11 @@ simpletight_filter_bank <- function(lmax, Nf = 6, scales = NULL) {
 #' whose squared responses sum to 1 everywhere.
 #'
 #' @param edges monotone increasing vector of cutoff edges (len >=2)
+#' @return list of kernel functions, one per band
+#' @examples
+#' bank <- tight_frame_bank(c(0, 1, 2, 4))
+#' length(bank)
+#' bank[[1]](c(0, 1, 2))
 #' @export
 tight_frame_bank <- function(edges) {
   stopifnot(length(edges) >= 2)
@@ -513,8 +568,13 @@ tight_frame_bank <- function(edges) {
 }
 
 #' Tight frame bank presets (Regular/Held/Simoncelli/Papadakis style)
-#' @param lmax spectral radius
+#' @param lmax spectral radius, or a `gsp_graph`
 #' @param J number of dyadic bands
+#' @return list of `J + 1` kernel functions, one per band
+#' @examples
+#' g <- graph_path(10)
+#' bank <- tight_frame_regular(g, J = 3)
+#' length(bank)
 #' @export
 tight_frame_regular <- function(lmax, J = 3) {
   if (inherits(lmax, "gsp_graph")) {
@@ -555,6 +615,10 @@ tight_frame_papadakis <- function(lmax, J = 3) {
 #' @param precision numeric precision (currently only "double")
 #' @param strategy filtering strategy: "auto", "cheby", "lanczos", or "exact"
 #' @return filtered signal (vector or matrix)
+#' @examples
+#' g <- graph_path(6)
+#' signal <- as.numeric(1:6)
+#' filter_signal(g, signal, kernel_heat(2))
 #' @export
 filter_signal <- function(g, signal, kernel, K = 30, lmax = NULL, jackson = FALSE,
                           threads = NULL,
@@ -568,7 +632,7 @@ filter_signal <- function(g, signal, kernel, K = 30, lmax = NULL, jackson = FALS
   lmax <- lmax %||% lambda_max(g, normalized = g$normalized)
 
   # threads control
-  threads <- threads %||% getOption("rgsp.threads", NULL)
+  threads <- threads %||% getOption("graphsp.threads", NULL)
   if (!is.null(threads)) {
     set_omp_threads_cpp(as.integer(threads))
   }
@@ -693,6 +757,10 @@ grid2d_spectral_data <- function(nrow, ncol) {
 #' @param kernel function of eigenvalues
 #' @param lmax optional spectral radius
 #' @return filtered signal (vector or matrix)
+#' @examples
+#' g <- graph_path(6)
+#' signal <- as.numeric(1:6)
+#' filter_signal_exact(g, signal, kernel_heat(2))
 #' @export
 filter_signal_exact <- function(g, signal, kernel, lmax = NULL) {
   if (is.null(dim(signal))) signal <- matrix(signal, ncol = 1)
@@ -760,6 +828,11 @@ filter_signal_exact <- function(g, signal, kernel, lmax = NULL) {
 #' @param signal vector or matrix (n x m)
 #' @param kernel function of eigenvalues
 #' @param K Lanczos steps (<= n)
+#' @return filtered signal (vector or matrix)
+#' @examples
+#' g <- graph_path(6)
+#' signal <- as.numeric(1:6)
+#' filter_signal_lanczos(g, signal, kernel_heat(2), K = 5)
 #' @export
 filter_signal_lanczos <- function(g, signal, kernel, K = 30) {
   if (is.null(dim(signal))) signal <- matrix(signal, ncol = 1)
@@ -778,6 +851,11 @@ filter_signal_lanczos <- function(g, signal, kernel, K = 30) {
 #' @param lmax optional spectral radius
 #' @param jackson logical; apply Jackson damping
 #' @return list of filtered signals (same order as kernels)
+#' @examples
+#' g <- graph_path(6)
+#' signal <- as.numeric(1:6)
+#' bank <- list(low = kernel_heat(2), high = kernel_heat(0.5))
+#' filter_bank_apply(g, signal, bank)
 #' @export
 filter_bank_apply <- function(g, signal, kernels, K = 30, lmax = NULL, jackson = FALSE) {
   validate_signal_dims(g, signal)
@@ -789,6 +867,11 @@ filter_bank_apply <- function(g, signal, kernels, K = 30, lmax = NULL, jackson =
 
 #' Heat wavelet bank at given scales
 #' @param scales numeric vector of scales
+#' @return list of kernel functions, one per scale
+#' @examples
+#' bank <- wavelet_heat_bank(c(1, 2, 4))
+#' length(bank)
+#' bank[[1]](c(0, 1, 2))
 #' @export
 wavelet_heat_bank <- function(scales) {
   lapply(scales, function(s) kernel_heat(s))
@@ -802,6 +885,10 @@ wavelet_heat_bank <- function(scales) {
 #' @param lmax optional spectral radius
 #' @param jackson logical; apply Jackson damping
 #' @return list of filtered signals, one per scale
+#' @examples
+#' g <- graph_path(6)
+#' signal <- as.numeric(1:6)
+#' wavelet_heat_transform(g, signal, scales = c(1, 2, 4))
 #' @export
 wavelet_heat_transform <- function(g, signal, scales, K = 30, lmax = NULL, jackson = FALSE) {
   validate_signal_dims(g, signal)
@@ -830,6 +917,10 @@ wavelet_heat_transform <- function(g, signal, scales, K = 30, lmax = NULL, jacks
 #' @param jackson logical; apply Jackson damping
 #'
 #' @return list of filtered signals, one per scale (as in [wavelet_heat_transform()])
+#' @examples
+#' coords <- as.matrix(expand.grid(x = 1:4, y = 1:3))
+#' signal <- as.numeric(seq_len(nrow(coords)))
+#' wavelet_heat_knn(coords, signal, scales = c(1, 2), k = 4)
 #' @export
 wavelet_heat_knn <- function(coords, signal, scales,
                              k = 6,
@@ -856,6 +947,11 @@ wavelet_heat_knn <- function(coords, signal, scales,
 #' Gabor filter bank
 #' @param mus center frequencies
 #' @param sigma bandwidth
+#' @return list of kernel functions, one per entry of `mus`
+#' @examples
+#' bank <- gabor_filter_bank(mus = c(0.5, 1, 1.5), sigma = 0.5)
+#' length(bank)
+#' bank[[1]](c(0, 1, 2))
 #' @export
 gabor_filter_bank <- function(mus, sigma) {
   lapply(mus, function(mu) kernel_gabor(mu, sigma))
@@ -870,6 +966,10 @@ gabor_filter_bank <- function(mus, sigma) {
 #' @param lmax optional spectral radius
 #' @param jackson logical; use Jackson damping
 #' @return list of filtered signals (one per mu)
+#' @examples
+#' g <- graph_path(6)
+#' signal <- as.numeric(1:6)
+#' modulation_transform(g, signal, mus = c(0.5, 1.5), sigma = 0.5)
 #' @export
 modulation_transform <- function(g, signal, mus, sigma, K = 30, lmax = NULL, jackson = FALSE) {
   bank <- gabor_filter_bank(mus, sigma)
@@ -885,6 +985,11 @@ modulation_transform <- function(g, signal, mus, sigma, K = 30, lmax = NULL, jac
 #' @param K Chebyshev order
 #' @param lmax optional spectral radius
 #' @return filtered signal(s), or list if multiple times
+#' @examples
+#' g <- graph_path(6)
+#' signal <- as.numeric(1:6)
+#' heat_propagate(g, signal, t = 2)
+#' heat_propagate(g, signal, t = c(1, 2))
 #' @export
 heat_propagate <- function(g, signal, t, K = 30, lmax = NULL) {
   times <- as.numeric(t)

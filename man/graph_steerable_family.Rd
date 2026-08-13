@@ -42,3 +42,7 @@ list of gsp_graph objects, one per orientation
 Reweights edges according to their alignment with target orientations,
 returning one graph per orientation. Useful for directional wavelets.
 }
+\examples{
+g <- graph_grid2d(4, 4)
+fam <- graph_steerable_family(g, n_directions = 2)
+}

@@ -15,3 +15,7 @@ kernel function
 \description{
 Heat kernel exp(-t * lambda)
 }
+\examples{
+k <- kernel_heat(t = 2)
+k(c(0, 1, 2, 5))
+}

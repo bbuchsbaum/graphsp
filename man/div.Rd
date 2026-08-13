@@ -19,3 +19,9 @@ matrix of size n x k (or vector length n)
 \description{
 Computes divergence of an edge signal back to nodes: -B^T * edge_signal.
 }
+\examples{
+g <- graph_path(4)
+signal <- c(1, 2, 4, 8)
+edge_signal <- grad(g, signal)
+div(g, edge_signal)
+}

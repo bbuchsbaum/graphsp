@@ -21,3 +21,7 @@ a gsp_graph object
 \description{
 Stochastic Block Model graph
 }
+\examples{
+P <- matrix(c(0.8, 0.1, 0.1, 0.8), nrow = 2)
+g <- graph_sbm(block_sizes = c(5, 5), P = P, seed = 1)
+}

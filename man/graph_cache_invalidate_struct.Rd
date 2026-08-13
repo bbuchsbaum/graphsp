@@ -15,3 +15,7 @@ the graph with structural cache cleared
 \description{
 Invalidate cached Laplacians and degrees
 }
+\examples{
+g <- graph_path(5)
+g <- graph_cache_invalidate_struct(g)
+}

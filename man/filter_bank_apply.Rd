@@ -25,3 +25,9 @@ list of filtered signals (same order as kernels)
 \description{
 Apply a bank of kernels
 }
+\examples{
+g <- graph_path(6)
+signal <- as.numeric(1:6)
+bank <- list(low = kernel_heat(2), high = kernel_heat(0.5))
+filter_bank_apply(g, signal, bank)
+}

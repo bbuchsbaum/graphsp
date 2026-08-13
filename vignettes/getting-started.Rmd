@@ -1,5 +1,5 @@
 ---
-title: Getting Started with rgsp
+title: Getting Started with graphsp
 output:
   rmarkdown::html_vignette:
     toc: yes
@@ -16,11 +16,12 @@ resource_files:
 - albers-header.html
 
 vignette: |
-  %\VignetteIndexEntry{Getting Started with rgsp} %\VignetteEngine{knitr::rmarkdown} %\VignetteEncoding{UTF-8}
+  %\VignetteIndexEntry{Getting Started with graphsp}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r setup, include = FALSE}
-if (requireNamespace("ggplot2", quietly = TRUE) && requireNamespace("albersdown", quietly = TRUE)) ggplot2::theme_set(albersdown::theme_albers(family = params$family, preset = params$preset))
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
@@ -30,7 +31,7 @@ knitr::opts_chunk$set(
   fig.height = 5
 )
 
-library(rgsp)
+library(graphsp)
 
 set.seed(42)
 has_ggplot2 <- requireNamespace("ggplot2", quietly = TRUE)
@@ -49,13 +50,13 @@ cat(sprintf(
 ))
 ```
 
-If you have one measurement per node and a graph that tells you which nodes are related, `rgsp` gives you a practical workflow for smoothing noise, inspecting graph-frequency content, and separating coarse from fine structure. In this vignette, you will build a graph, attach a noisy signal, denoise it with a heat filter, and then look at the same signal in the spectral and wavelet domains.
+If you have one measurement per node and a graph that tells you which nodes are related, `graphsp` gives you a practical workflow for smoothing noise, inspecting graph-frequency content, and separating coarse from fine structure. In this vignette, you will build a graph, attach a noisy signal, denoise it with a heat filter, and then look at the same signal in the spectral and wavelet domains.
 
 The main object is a `gsp_graph`: it stores the adjacency structure, coordinates when available, and cached spectral quantities. A graph signal is just a numeric vector with one value per node.
 
 ## Hero example: heat diffusion on a road network
 
-Before getting into the mechanics, here is the kind of picture `rgsp` is built to produce. We drop a unit impulse at one node of the Minnesota road network (2,642 intersections, 3,304 roads) and watch the heat kernel spread it outward for four diffusion times. The same filter call that produces these pictures is the one you will use on your own graph a few sections down.
+Before getting into the mechanics, here is the kind of picture `graphsp` is built to produce. We drop a unit impulse at one node of the Minnesota road network (2,642 intersections, 3,304 roads) and watch the heat kernel spread it outward for four diffusion times. The same filter call that produces these pictures is the one you will use on your own graph a few sections down.
 
 ```{r hero-minnesota, eval = has_ggplot2, fig.width = 8, fig.height = 6.5}
 library(ggplot2)

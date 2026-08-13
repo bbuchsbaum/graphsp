@@ -15,7 +15,7 @@ graph_set_coords(g, kind = "spring", dim = 2, seed = NULL, ...)
 \item "random": random 2D coordinates
 \item "circle" or "ring": nodes arranged in a circle
 \item "grid": grid layout (for grid graphs)
-\item "spectral": Laplacian eigenmap (uses 2nd and 3rd eigenvectors
+\item "spectral": Laplacian eigenmap (uses 2nd and 3rd eigenvectors)
 \item numeric matrix: custom coordinates (n x 2 or n x 3)
 }}
 
@@ -26,7 +26,8 @@ graph_set_coords(g, kind = "spring", dim = 2, seed = NULL, ...)
 \item{...}{additional arguments passed to layout algorithms}
 }
 \value{
-gsp_graph with updated coords field
+A \code{gsp_graph} object identical to \code{g}, with the \code{coords} field set
+to an n x \code{dim} matrix of node coordinates.
 }
 \description{
 Compute node coordinates for graph visualization using various layout algorithms.

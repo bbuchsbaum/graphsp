@@ -35,3 +35,10 @@ matrix of size n x length(scales) (or array n x scales x m)
 \description{
 Applies a bank of window kernels and returns per-node energy at each scale.
 }
+\examples{
+g <- graph_path(8)
+signal <- rnorm(8)
+spec <- compute_spectrogram(g, signal, scales = c(1, 2), K = 15)
+dim(spec)
+
+}

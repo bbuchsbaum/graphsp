@@ -24,6 +24,17 @@ graph_save(
 \item{include_coords}{If \code{TRUE}, include \code{coords} as node attributes (may not
 be supported by all formats/writers).}
 }
+\value{
+The output \code{path}, invisibly.
+}
 \description{
 Convenience wrapper around Python NetworkX / graph-tool graph writers.
+}
+\examples{
+\dontshow{if (requireNamespace("reticulate", quietly = TRUE) && reticulate::py_available(initialize = FALSE) && reticulate::py_module_available("networkx")) withAutoprint(\{ # examplesIf}
+g <- graph_path(5)
+out <- tempfile(fileext = ".graphml")
+graph_save(g, out, fmt = "graphml")
+file.remove(out)
+\dontshow{\}) # examplesIf}
 }

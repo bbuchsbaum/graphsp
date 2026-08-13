@@ -32,10 +32,10 @@ test_that("directional energy aligns with FFT orientation on stripes", {
 
   # crude FFT orientation energy (horizontal stripe -> high vertical freq)
   img <- matrix(stripe, n, n, byrow = TRUE)
-  F <- abs(stats::fft(img))
+  spec <- abs(stats::fft(img))
   # ignore DC
-  kx <- colSums(F)[-1]
-  ky <- rowSums(F)[-1]
+  kx <- colSums(spec)[-1]
+  ky <- rowSums(spec)[-1]
   fft_vert_dom <- sum(ky) > sum(kx)
 
   expect_true(fft_vert_dom)

@@ -17,3 +17,6 @@ a \code{gsp_graph} with \code{coords} and \code{labels}
 \description{
 Minnesota road network graph (PyGSP dataset)
 }
+\examples{
+g <- graph_minnesota()
+}

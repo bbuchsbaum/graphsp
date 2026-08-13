@@ -1,17 +1,19 @@
-# rgsp: Graph Signal Processing in R
+# graphsp: Graph Signal Processing in R
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/bbuchsbaum/rgsp/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/bbuchsbaum/rgsp/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/bbuchsbaum/graphsp/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/bbuchsbaum/graphsp/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-**rgsp** is an R package for Graph Signal Processing (GSP), providing tools to analyze and process signals defined on graphs. It is a port of the Python [PyGSP](https://pygsp.readthedocs.io/) library with C++ acceleration via RcppArmadillo.
+[Documentation website](https://bbuchsbaum.github.io/graphsp/)
+
+**graphsp** is an R package for Graph Signal Processing (GSP), providing tools to analyze and process signals defined on graphs. It is a port of the Python [PyGSP](https://pygsp.readthedocs.io/) library with C++ acceleration via RcppArmadillo.
 
 ## Features
 
 - **Graph Construction**: Ring, path, grid, sensor networks, random graphs (Erdos-Renyi, Barabasi-Albert, SBM)
 - **Spectral Analysis**: Graph Fourier Transform (GFT/IGFT), eigendecomposition with caching
 - **Filtering**: Chebyshev polynomial approximation, Lanczos, various spectral kernels
-- **Wavelets**: Spectral Graph Wavelet Transform (SGWT), tight frames, multi-scale analysis
+- **Wavelets**: Spectral Graph Wavelet Transform (SGWT), tight frames, multi-scale and directional analysis
 - **Optimization**: Tikhonov regularization, total variation denoising/inpainting
 - **Learning**: Semi-supervised regression and classification
 - **Reduction**: Kron reduction, graph multiresolution, pyramid transforms
@@ -22,7 +24,7 @@
 ```r
 # Install from GitHub (development version)
 # install.packages("devtools")
-devtools::install_github("bbuchsbaum/rgsp")
+devtools::install_github("bbuchsbaum/graphsp")
 ```
 
 ### Optional: enable PyGSP parity tests
@@ -40,7 +42,7 @@ devtools::install_github("bbuchsbaum/rgsp")
 ## Quick Start
 
 ```r
-library(rgsp)
+library(graphsp)
 
 # Create a sensor network graph
 g <- graph_sensor(100, seed = 42)
@@ -88,7 +90,7 @@ plot_wavelet_coeffs(W)
 
 ## PyGSP Transition Guide
 
-| PyGSP | rgsp |
+| PyGSP | graphsp |
 |-------|------|
 | `graphs.Ring(N)` | `graph_ring(n)` |
 | `graphs.Grid2d(N, M)` | `graph_grid2d(n, m)` |
@@ -107,20 +109,21 @@ plot_wavelet_coeffs(W)
 - `vignette("getting-started")` - Introduction and basic usage
 - `vignette("filters")` - Filters, wavelets, and spectral analysis
 - `vignette("optimization")` - Optimization and learning algorithms
+- `vignette("directional-wavelets")` - Directional transforms, interpretation, and memory planning
+- `vignette("benchmarks")` - Reproducible performance measurements
 
 ## Performance
 
-rgsp uses RcppArmadillo for efficient sparse matrix operations. Key optimizations:
+graphsp uses RcppArmadillo for efficient sparse matrix operations. Key optimizations:
 
 - **Chebyshev filtering**: O(K * edges) complexity, no eigendecomposition needed
 - **Caching**: Eigenpairs and Chebyshev coefficients cached automatically
 - **Sparse matrices**: All operations use sparse representations
 - **OpenMP**: Optional parallel acceleration (when available)
 
-Typical timings on a modern laptop (n=512 nodes):
-- GFT: ~5ms
-- Chebyshev filter (K=30): ~6ms
-- SGWT (4 scales): ~15ms
+Timings depend strongly on graph structure, signal count, approximation order,
+cache state, and the local BLAS implementation. See `vignette("benchmarks")`
+for a reproducible workflow and the scripts under `inst/bench/` for larger runs.
 
 ## References
 
@@ -129,9 +132,7 @@ Typical timings on a modern laptop (n=512 nodes):
 - Defferrard, M., et al. (2017). "PyGSP: Graph Signal Processing in Python." https://github.com/epfl-lts2/pygsp
 
 ## License
-MIT
 
-<!-- albersdown:theme-note:start -->
-## Albers theme
-This package uses the albersdown theme. Existing vignette theme hooks are replaced so `albers.css` and local `albers.js` render consistently on CRAN and GitHub Pages. The defaults are configured via `params$family` and `params$preset` (family = 'red', preset = 'homage'). The pkgdown site uses `template: { package: albersdown }` together with generated `pkgdown/extra.css` and `pkgdown/extra.js` so the theme is linked and activated on site pages.
-<!-- albersdown:theme-note:end -->
+MIT. This package is derived from [PyGSP](https://github.com/epfl-lts2/pygsp)
+(BSD-3-Clause, EPFL LTS2); see `inst/COPYRIGHTS` for the original license and
+list of PyGSP contributors.

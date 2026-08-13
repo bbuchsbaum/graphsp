@@ -5,6 +5,12 @@
 #' @param k number of eigenpairs; NULL for full
 #' @param which passed to RSpectra::eigs_sym when k < n (default "SM")
 #' @param normalized use normalized Laplacian
+#' @return list with components `values` (eigenvalues) and `vectors`
+#'   (matching eigenvectors as columns) of the (normalized) graph Laplacian
+#' @examples
+#' g <- graph_path(6)
+#' eig <- graph_eigenpairs(g, k = 3)
+#' eig$values
 #' @export
 graph_eigenpairs <- function(g, k = NULL, which = "SM", normalized = g$normalized) {
   L <- graph_laplacian(g, normalized = normalized)
@@ -27,6 +33,11 @@ graph_eigenpairs <- function(g, k = NULL, which = "SM", normalized = g$normalize
 #' @param g graph
 #' @param signal numeric vector (length n) or matrix (n x m)
 #' @param k eigenpairs to use; NULL for full basis
+#' @return matrix of spectral coefficients (k x m, or n x m for the full basis)
+#' @examples
+#' g <- graph_path(6)
+#' signal <- c(1, 5, 2, 8, 3, 9)
+#' coeffs <- gft(g, signal)
 #' @export
 gft <- function(g, signal, k = NULL) {
   eig <- graph_eigenpairs(g, k = k)
@@ -53,6 +64,12 @@ gft <- function(g, signal, k = NULL) {
 #' @param g graph
 #' @param coeffs spectral coefficients (k x m)
 #' @param k eigenpairs to use; NULL for full basis
+#' @return matrix of node-domain values reconstructed from `coeffs` (n x m)
+#' @examples
+#' g <- graph_path(6)
+#' signal <- c(1, 5, 2, 8, 3, 9)
+#' coeffs <- gft(g, signal)
+#' igft(g, coeffs)
 #' @export
 igft <- function(g, coeffs, k = NULL) {
   eig <- graph_eigenpairs(g, k = k)
@@ -73,6 +90,9 @@ igft <- function(g, coeffs, k = NULL) {
 #' @param g a gsp_graph object
 #' @param normalized logical; use normalized Laplacian
 #' @return the largest eigenvalue
+#' @examples
+#' g <- graph_path(6)
+#' lambda_max(g)
 #' @export
 lambda_max <- function(g, normalized = g$normalized) {
   key <- paste0("lmax_", normalized)
@@ -101,10 +121,22 @@ lambda_max <- function(g, normalized = g$normalized) {
 }
 
 #' Chebyshev polynomial filtering
+#'
+#' Low-level primitive that applies a filter to a graph signal from
+#' precomputed Chebyshev coefficients. Most users should call
+#' [filter_signal()] instead, which computes `coeffs` from a kernel function.
+#'
 #' @param g graph
 #' @param signal numeric vector/matrix (n x m)
 #' @param coeffs Chebyshev coefficients
 #' @param lambda_max_opt optional precomputed lambda_max
+#' @return filtered signal (vector or matrix, same shape as `signal`)
+#' @examples
+#' g <- graph_path(6)
+#' signal <- c(1, 5, 2, 8, 3, 9)
+#' # constant coefficient (c0 = 1, rest 0) is the identity filter
+#' coeffs <- c(1, rep(0, 9))
+#' chebyshev_filter(g, signal, coeffs)
 #' @export
 chebyshev_filter <- function(g, signal, coeffs, lambda_max_opt = NULL) {
   if (is.null(dim(signal))) {

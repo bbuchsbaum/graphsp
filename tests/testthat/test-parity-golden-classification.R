@@ -10,7 +10,7 @@ test_that("Golden classification_tikhonov: output logits match PyGSP", {
 
   scores <- classification_tikhonov(g, labels, tau = tau)
 
-  # rgsp returns n x K matrix, PyGSP returns K columns as separate arrays
+  # graphsp returns n x K matrix, PyGSP returns K columns as separate arrays
   expect_equal(ncol(scores), entry$n_classes)
   expect_equal(nrow(scores), 20L)
 

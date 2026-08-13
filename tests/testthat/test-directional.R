@@ -56,7 +56,7 @@ test_that("dsgwt_steer reduces to sgwt in isotropic limit", {
 
 test_that("Chebyshev cache is reused across directions", {
   cheby_cache_clear()
-  cache_env <- get(".cheby_cache", envir = asNamespace("rgsp"))
+  cache_env <- get(".cheby_cache", envir = asNamespace("graphsp"))
   # baseline: cheby_coeffs caches
   cheby_coeffs(kernel_mexican_hat(1), K = 5, lmax = 2)
   base_len <- length(ls(envir = cache_env))
@@ -173,4 +173,38 @@ test_that("directional coefficients collapse and reconstruct close to sgwt", {
   x_iso <- isgwt(W_iso)
   err <- max(abs(x_rec - x_iso))
   expect_lt(err, 0.2)
+})
+
+test_that("graph_invalidate_cache clears every adjacency-derived value", {
+  g <- graph_ring(8, normalized = FALSE)
+  invisible(graph_eigenpairs(g))
+  invisible(lambda_max(g))
+  g$cache$laplacian_sp <- g$laplacian
+  g$frame_bounds <- c(0.5, 1.5)
+  g$hash <- "stale"
+
+  cleared <- graph_invalidate_cache(g)
+
+  expect_length(ls(envir = cleared$cache, all.names = TRUE), 0L)
+  expect_null(cleared$degree)
+  expect_null(cleared$laplacian)
+  expect_null(cleared$frame_bounds)
+  expect_null(cleared$hash)
+})
+
+test_that("steering warns when an orientation removes every incident edge", {
+  g <- graph_path(5, normalized = FALSE)
+  g <- graph_set_coords(g, kind = cbind(0, seq_len(g$n)))
+
+  expect_warning(
+    graph_steerable_family(
+      g,
+      orientations = matrix(c(1, 0), nrow = 1),
+      alpha_isotropic = 0,
+      p = 4,
+      min_degree = 3,
+      min_weight = 0.3
+    ),
+    "isolated nodes"
+  )
 })

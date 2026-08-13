@@ -12,3 +12,6 @@ NULL invisibly
 \description{
 Clear global Chebyshev coefficient cache
 }
+\examples{
+cheby_cache_clear()
+}

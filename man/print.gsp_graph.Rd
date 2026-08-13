@@ -17,3 +17,6 @@ invisibly returns the graph
 \description{
 Print method for gsp_graph
 }
+\examples{
+print(graph_path(5))
+}

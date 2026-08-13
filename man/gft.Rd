@@ -13,6 +13,14 @@ gft(g, signal, k = NULL)
 
 \item{k}{eigenpairs to use; NULL for full basis}
 }
+\value{
+matrix of spectral coefficients (k x m, or n x m for the full basis)
+}
 \description{
 Graph Fourier Transform
+}
+\examples{
+g <- graph_path(6)
+signal <- c(1, 5, 2, 8, 3, 9)
+coeffs <- gft(g, signal)
 }

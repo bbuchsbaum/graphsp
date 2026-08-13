@@ -17,3 +17,10 @@ invisibly returns the object
 \description{
 Print method for dsgwt_steer
 }
+\examples{
+g <- graph_grid2d(4, 4)
+signal <- rnorm(16)
+res <- dsgwt_steer(g, signal, n_directions = 2, scales = c(1, 2), K = 15)
+print(res)
+
+}

@@ -26,6 +26,14 @@ interpolate_laplacian(
 
 \item{threads}{optional number of threads (reserved)}
 }
+\value{
+numeric vector of length \code{g$n} with missing entries filled in
+}
 \description{
 Interpolation / inpainting of missing nodes via Laplacian smoothing
+}
+\examples{
+g <- graph_path(6)
+y <- c(1, NA, 3, NA, 5, 6)
+interpolate_laplacian(g, y, alpha = 0.1)
 }

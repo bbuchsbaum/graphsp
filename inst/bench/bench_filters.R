@@ -11,7 +11,7 @@ suppressPackageStartupMessages({
   library(bench)
   library(Matrix)
   library(reticulate)
-  library(rgsp)
+  library(graphsp)
 })
 
 pygsp <- NULL
@@ -29,7 +29,7 @@ bench_one <- function(gfun, n, kernel, K = 50, reps = 5) {
   x <- rand_signal(g$n, 4)
   lmax <- lambda_max(g)
   b <- mark(
-    rgsp = filter_signal(g, x, kernel, K = K, lmax = lmax),
+    graphsp = filter_signal(g, x, kernel, K = K, lmax = lmax),
     iterations = reps,
     check = FALSE
   )

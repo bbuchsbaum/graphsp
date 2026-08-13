@@ -17,3 +17,7 @@ kernel function
 \description{
 Gabor kernel exp(-(lambda-mu)^2 / (2 sigma^2))
 }
+\examples{
+k <- kernel_gabor(mu = 1, sigma = 0.5)
+k(c(0, 1, 2, 5))
+}

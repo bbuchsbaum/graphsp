@@ -32,3 +32,8 @@ matrix of smoothed class scores (n x K)
 \description{
 Smooths one-hot label columns over the graph Laplacian.
 }
+\examples{
+g <- graph_path(6)
+labels <- c(1, 1, 1, 2, 2, 2)
+classification_tikhonov(g, labels, tau = 0.5)
+}

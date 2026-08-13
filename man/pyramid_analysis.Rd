@@ -19,3 +19,8 @@ list with coarse, detail, keep, elim
 \description{
 Pyramid analysis (coarse + detail) via simple decimation
 }
+\examples{
+g <- graph_path(8)
+pa <- pyramid_analysis(g, signal = 1:8)
+pa$coarse
+}

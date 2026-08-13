@@ -15,3 +15,7 @@ sparse matrix (n_edges x n_nodes)
 \description{
 Gradient matrix D such that Dx gives weighted edge differences (sqrt(w)*(x_i - x_j)).
 }
+\examples{
+g <- graph_path(6)
+D <- graph_gradient(g)
+}

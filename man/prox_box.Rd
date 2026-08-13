@@ -19,3 +19,6 @@ numeric vector with each element clamped to the interval
 \description{
 Box projection proximal (component-wise clamp)
 }
+\examples{
+prox_box(c(-2, 0.5, 3), lower = 0, upper = 1)
+}

@@ -15,3 +15,7 @@ the graph with cleared cache
 \description{
 Clear cached quantities stored in a graph.
 }
+\examples{
+g <- graph_path(6)
+g <- graph_cache_clear(g)
+}

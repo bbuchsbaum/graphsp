@@ -2,7 +2,7 @@
 
 suppressPackageStartupMessages({
   library(bench)
-  library(rgsp)
+  library(graphsp)
 })
 
 bench_tv <- function(n = 1024, lambda_tv = 1, tau = 0.5, sigma = 0.5) {

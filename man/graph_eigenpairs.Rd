@@ -15,6 +15,15 @@ graph_eigenpairs(g, k = NULL, which = "SM", normalized = g$normalized)
 
 \item{normalized}{use normalized Laplacian}
 }
+\value{
+list with components \code{values} (eigenvalues) and \code{vectors}
+(matching eigenvectors as columns) of the (normalized) graph Laplacian
+}
 \description{
 Compute (and cache) Laplacian eigenpairs
+}
+\examples{
+g <- graph_path(6)
+eig <- graph_eigenpairs(g, k = 3)
+eig$values
 }

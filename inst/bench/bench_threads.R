@@ -6,7 +6,7 @@
 suppressPackageStartupMessages({
   library(bench)
   library(Matrix)
-  library(rgsp)
+  library(graphsp)
 })
 
 set_threads <- function(n) {
@@ -15,7 +15,7 @@ set_threads <- function(n) {
     RhpcBLASctl::blas_set_num_threads(n)
     RhpcBLASctl::omp_set_num_threads(n)
   }
-  options(rgsp.threads = n)
+  options(graphsp.threads = n)
 }
 
 bench_threads <- function(n_threads, g, x, kernel, K, lmax) {

@@ -13,6 +13,12 @@ graph_to_graphtool(g)
 A graph-tool graph object (Python).
 }
 \description{
-Converts an \code{rgsp} graph to a Python graph-tool graph via \code{reticulate}.
+Converts an \code{graphsp} graph to a Python graph-tool graph via \code{reticulate}.
 Edge weights are stored under edge property \code{"weight"}.
+}
+\examples{
+\dontshow{if (requireNamespace("reticulate", quietly = TRUE) && reticulate::py_available(initialize = FALSE) && reticulate::py_module_available("graph_tool")) withAutoprint(\{ # examplesIf}
+g <- graph_path(5)
+g_gt <- graph_to_graphtool(g)
+\dontshow{\}) # examplesIf}
 }

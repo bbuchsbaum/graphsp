@@ -17,3 +17,7 @@ kernel function
 \description{
 Exponential kernel exp(- (lambda / alpha)^beta)
 }
+\examples{
+k <- kernel_exponential(alpha = 1, beta = 1)
+k(c(0, 1, 2, 5))
+}

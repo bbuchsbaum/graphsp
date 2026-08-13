@@ -15,3 +15,6 @@ a \code{gsp_graph} with 3D \code{coords}
 \description{
 Stanford Bunny graph (PyGSP dataset)
 }
+\examples{
+g <- graph_bunny()
+}

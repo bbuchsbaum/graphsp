@@ -21,3 +21,8 @@ list with elements \code{graphs} (level 0..L) and \code{keeps} (indices per leve
 \description{
 Builds a hierarchy by repeated random-node Kron reduction.
 }
+\examples{
+g <- graph_path(8)
+mr <- graph_multiresolution(g, levels = 2, seed = 1)
+length(mr$graphs)
+}

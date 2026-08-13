@@ -17,3 +17,6 @@ a gsp_graph object
 \description{
 Path graph (alias)
 }
+\examples{
+g <- graph_path(8)
+}

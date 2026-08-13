@@ -13,7 +13,7 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 
 // chebyshev_filter_ring_cpp
 arma::mat chebyshev_filter_ring_cpp(const arma::mat& X, const arma::vec& coeffs, double lambda_max, bool periodic);
-RcppExport SEXP _rgsp_chebyshev_filter_ring_cpp(SEXP XSEXP, SEXP coeffsSEXP, SEXP lambda_maxSEXP, SEXP periodicSEXP) {
+RcppExport SEXP _graphsp_chebyshev_filter_ring_cpp(SEXP XSEXP, SEXP coeffsSEXP, SEXP lambda_maxSEXP, SEXP periodicSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -27,7 +27,7 @@ END_RCPP
 }
 // chebyshev_filter_cpp
 arma::mat chebyshev_filter_cpp(const arma::sp_mat& L, const arma::mat& X, const arma::vec& coeffs, double lambda_max);
-RcppExport SEXP _rgsp_chebyshev_filter_cpp(SEXP LSEXP, SEXP XSEXP, SEXP coeffsSEXP, SEXP lambda_maxSEXP) {
+RcppExport SEXP _graphsp_chebyshev_filter_cpp(SEXP LSEXP, SEXP XSEXP, SEXP coeffsSEXP, SEXP lambda_maxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -41,7 +41,7 @@ END_RCPP
 }
 // chebyshev_filter_xptr_cpp
 arma::mat chebyshev_filter_xptr_cpp(SEXP L_ptr, const arma::mat& X, const arma::vec& coeffs, double lambda_max);
-RcppExport SEXP _rgsp_chebyshev_filter_xptr_cpp(SEXP L_ptrSEXP, SEXP XSEXP, SEXP coeffsSEXP, SEXP lambda_maxSEXP) {
+RcppExport SEXP _graphsp_chebyshev_filter_xptr_cpp(SEXP L_ptrSEXP, SEXP XSEXP, SEXP coeffsSEXP, SEXP lambda_maxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -55,7 +55,7 @@ END_RCPP
 }
 // laplacian_sp_xptr_cpp
 SEXP laplacian_sp_xptr_cpp(const arma::sp_mat& L);
-RcppExport SEXP _rgsp_laplacian_sp_xptr_cpp(SEXP LSEXP) {
+RcppExport SEXP _graphsp_laplacian_sp_xptr_cpp(SEXP LSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -66,7 +66,7 @@ END_RCPP
 }
 // set_omp_threads_cpp
 void set_omp_threads_cpp(int threads);
-RcppExport SEXP _rgsp_set_omp_threads_cpp(SEXP threadsSEXP) {
+RcppExport SEXP _graphsp_set_omp_threads_cpp(SEXP threadsSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< int >::type threads(threadsSEXP);
@@ -76,7 +76,7 @@ END_RCPP
 }
 // chebyshev_filter_omp_cpp
 arma::mat chebyshev_filter_omp_cpp(SEXP L_ptr, const arma::mat& X, const arma::vec& coeffs, double lambda_max, int threads, int precision);
-RcppExport SEXP _rgsp_chebyshev_filter_omp_cpp(SEXP L_ptrSEXP, SEXP XSEXP, SEXP coeffsSEXP, SEXP lambda_maxSEXP, SEXP threadsSEXP, SEXP precisionSEXP) {
+RcppExport SEXP _graphsp_chebyshev_filter_omp_cpp(SEXP L_ptrSEXP, SEXP XSEXP, SEXP coeffsSEXP, SEXP lambda_maxSEXP, SEXP threadsSEXP, SEXP precisionSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -92,7 +92,7 @@ END_RCPP
 }
 // dense_mat_xptr_cpp
 SEXP dense_mat_xptr_cpp(const arma::mat& X);
-RcppExport SEXP _rgsp_dense_mat_xptr_cpp(SEXP XSEXP) {
+RcppExport SEXP _graphsp_dense_mat_xptr_cpp(SEXP XSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -103,7 +103,7 @@ END_RCPP
 }
 // dense_matmul_xptr_cpp
 arma::mat dense_matmul_xptr_cpp(SEXP A_ptr, const arma::mat& B);
-RcppExport SEXP _rgsp_dense_matmul_xptr_cpp(SEXP A_ptrSEXP, SEXP BSEXP) {
+RcppExport SEXP _graphsp_dense_matmul_xptr_cpp(SEXP A_ptrSEXP, SEXP BSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -115,7 +115,7 @@ END_RCPP
 }
 // degree_cpp
 arma::vec degree_cpp(const arma::sp_mat& A);
-RcppExport SEXP _rgsp_degree_cpp(SEXP ASEXP) {
+RcppExport SEXP _graphsp_degree_cpp(SEXP ASEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -126,7 +126,7 @@ END_RCPP
 }
 // laplacian_cpp
 arma::sp_mat laplacian_cpp(const arma::sp_mat& A, bool normalized, bool directed);
-RcppExport SEXP _rgsp_laplacian_cpp(SEXP ASEXP, SEXP normalizedSEXP, SEXP directedSEXP) {
+RcppExport SEXP _graphsp_laplacian_cpp(SEXP ASEXP, SEXP normalizedSEXP, SEXP directedSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -139,7 +139,7 @@ END_RCPP
 }
 // adjacency_ring_cpp
 arma::sp_mat adjacency_ring_cpp(int n, bool periodic);
-RcppExport SEXP _rgsp_adjacency_ring_cpp(SEXP nSEXP, SEXP periodicSEXP) {
+RcppExport SEXP _graphsp_adjacency_ring_cpp(SEXP nSEXP, SEXP periodicSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -151,7 +151,7 @@ END_RCPP
 }
 // adjacency_grid2d_cpp
 arma::sp_mat adjacency_grid2d_cpp(int nrow, int ncol, bool periodic);
-RcppExport SEXP _rgsp_adjacency_grid2d_cpp(SEXP nrowSEXP, SEXP ncolSEXP, SEXP periodicSEXP) {
+RcppExport SEXP _graphsp_adjacency_grid2d_cpp(SEXP nrowSEXP, SEXP ncolSEXP, SEXP periodicSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -164,7 +164,7 @@ END_RCPP
 }
 // adjacency_grid3d_cpp
 arma::sp_mat adjacency_grid3d_cpp(int nx, int ny, int nz, bool periodic);
-RcppExport SEXP _rgsp_adjacency_grid3d_cpp(SEXP nxSEXP, SEXP nySEXP, SEXP nzSEXP, SEXP periodicSEXP) {
+RcppExport SEXP _graphsp_adjacency_grid3d_cpp(SEXP nxSEXP, SEXP nySEXP, SEXP nzSEXP, SEXP periodicSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -178,7 +178,7 @@ END_RCPP
 }
 // lanczos_filter_cpp
 arma::mat lanczos_filter_cpp(const arma::sp_mat& L, const arma::mat& X, int K, Rcpp::Function kernel);
-RcppExport SEXP _rgsp_lanczos_filter_cpp(SEXP LSEXP, SEXP XSEXP, SEXP KSEXP, SEXP kernelSEXP) {
+RcppExport SEXP _graphsp_lanczos_filter_cpp(SEXP LSEXP, SEXP XSEXP, SEXP KSEXP, SEXP kernelSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -192,7 +192,7 @@ END_RCPP
 }
 // prox_l1_cpp
 arma::mat prox_l1_cpp(const arma::mat& X, double tau);
-RcppExport SEXP _rgsp_prox_l1_cpp(SEXP XSEXP, SEXP tauSEXP) {
+RcppExport SEXP _graphsp_prox_l1_cpp(SEXP XSEXP, SEXP tauSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -204,7 +204,7 @@ END_RCPP
 }
 // prox_tv1d_cpp
 arma::vec prox_tv1d_cpp(const arma::vec& y, double lambda);
-RcppExport SEXP _rgsp_prox_tv1d_cpp(SEXP ySEXP, SEXP lambdaSEXP) {
+RcppExport SEXP _graphsp_prox_tv1d_cpp(SEXP ySEXP, SEXP lambdaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -216,7 +216,7 @@ END_RCPP
 }
 // tv_denoise_fista_cpp
 arma::vec tv_denoise_fista_cpp(const arma::sp_mat& L, const arma::vec& y, double lambda, int maxit, double tol, double step);
-RcppExport SEXP _rgsp_tv_denoise_fista_cpp(SEXP LSEXP, SEXP ySEXP, SEXP lambdaSEXP, SEXP maxitSEXP, SEXP tolSEXP, SEXP stepSEXP) {
+RcppExport SEXP _graphsp_tv_denoise_fista_cpp(SEXP LSEXP, SEXP ySEXP, SEXP lambdaSEXP, SEXP maxitSEXP, SEXP tolSEXP, SEXP stepSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -232,7 +232,7 @@ END_RCPP
 }
 // prox_graph_tv_cpp
 arma::vec prox_graph_tv_cpp(const arma::vec& y, const arma::uvec& rows, const arma::uvec& cols, const arma::vec& w, double lambda, int maxit, double tau, double sigma, double tol);
-RcppExport SEXP _rgsp_prox_graph_tv_cpp(SEXP ySEXP, SEXP rowsSEXP, SEXP colsSEXP, SEXP wSEXP, SEXP lambdaSEXP, SEXP maxitSEXP, SEXP tauSEXP, SEXP sigmaSEXP, SEXP tolSEXP) {
+RcppExport SEXP _graphsp_prox_graph_tv_cpp(SEXP ySEXP, SEXP rowsSEXP, SEXP colsSEXP, SEXP wSEXP, SEXP lambdaSEXP, SEXP maxitSEXP, SEXP tauSEXP, SEXP sigmaSEXP, SEXP tolSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -251,7 +251,7 @@ END_RCPP
 }
 // proj_simplex_cpp
 arma::vec proj_simplex_cpp(const arma::vec& y);
-RcppExport SEXP _rgsp_proj_simplex_cpp(SEXP ySEXP) {
+RcppExport SEXP _graphsp_proj_simplex_cpp(SEXP ySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -262,7 +262,7 @@ END_RCPP
 }
 // proj_simplex_rows_cpp
 arma::mat proj_simplex_rows_cpp(const arma::mat& Y);
-RcppExport SEXP _rgsp_proj_simplex_rows_cpp(SEXP YSEXP) {
+RcppExport SEXP _graphsp_proj_simplex_rows_cpp(SEXP YSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -273,7 +273,7 @@ END_RCPP
 }
 // proj_l2_ball_cpp
 arma::vec proj_l2_ball_cpp(const arma::vec& y, double r);
-RcppExport SEXP _rgsp_proj_l2_ball_cpp(SEXP ySEXP, SEXP rSEXP) {
+RcppExport SEXP _graphsp_proj_l2_ball_cpp(SEXP ySEXP, SEXP rSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -285,7 +285,7 @@ END_RCPP
 }
 // prox_box_cpp
 arma::vec prox_box_cpp(const arma::vec& y, double lower, double upper);
-RcppExport SEXP _rgsp_prox_box_cpp(SEXP ySEXP, SEXP lowerSEXP, SEXP upperSEXP) {
+RcppExport SEXP _graphsp_prox_box_cpp(SEXP ySEXP, SEXP lowerSEXP, SEXP upperSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -298,7 +298,7 @@ END_RCPP
 }
 // tikhonov_solve_cpp
 arma::mat tikhonov_solve_cpp(const arma::sp_mat& L, const arma::mat& B, double tau, double tol, int maxit);
-RcppExport SEXP _rgsp_tikhonov_solve_cpp(SEXP LSEXP, SEXP BSEXP, SEXP tauSEXP, SEXP tolSEXP, SEXP maxitSEXP) {
+RcppExport SEXP _graphsp_tikhonov_solve_cpp(SEXP LSEXP, SEXP BSEXP, SEXP tauSEXP, SEXP tolSEXP, SEXP maxitSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -313,33 +313,33 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_rgsp_chebyshev_filter_ring_cpp", (DL_FUNC) &_rgsp_chebyshev_filter_ring_cpp, 4},
-    {"_rgsp_chebyshev_filter_cpp", (DL_FUNC) &_rgsp_chebyshev_filter_cpp, 4},
-    {"_rgsp_chebyshev_filter_xptr_cpp", (DL_FUNC) &_rgsp_chebyshev_filter_xptr_cpp, 4},
-    {"_rgsp_laplacian_sp_xptr_cpp", (DL_FUNC) &_rgsp_laplacian_sp_xptr_cpp, 1},
-    {"_rgsp_set_omp_threads_cpp", (DL_FUNC) &_rgsp_set_omp_threads_cpp, 1},
-    {"_rgsp_chebyshev_filter_omp_cpp", (DL_FUNC) &_rgsp_chebyshev_filter_omp_cpp, 6},
-    {"_rgsp_dense_mat_xptr_cpp", (DL_FUNC) &_rgsp_dense_mat_xptr_cpp, 1},
-    {"_rgsp_dense_matmul_xptr_cpp", (DL_FUNC) &_rgsp_dense_matmul_xptr_cpp, 2},
-    {"_rgsp_degree_cpp", (DL_FUNC) &_rgsp_degree_cpp, 1},
-    {"_rgsp_laplacian_cpp", (DL_FUNC) &_rgsp_laplacian_cpp, 3},
-    {"_rgsp_adjacency_ring_cpp", (DL_FUNC) &_rgsp_adjacency_ring_cpp, 2},
-    {"_rgsp_adjacency_grid2d_cpp", (DL_FUNC) &_rgsp_adjacency_grid2d_cpp, 3},
-    {"_rgsp_adjacency_grid3d_cpp", (DL_FUNC) &_rgsp_adjacency_grid3d_cpp, 4},
-    {"_rgsp_lanczos_filter_cpp", (DL_FUNC) &_rgsp_lanczos_filter_cpp, 4},
-    {"_rgsp_prox_l1_cpp", (DL_FUNC) &_rgsp_prox_l1_cpp, 2},
-    {"_rgsp_prox_tv1d_cpp", (DL_FUNC) &_rgsp_prox_tv1d_cpp, 2},
-    {"_rgsp_tv_denoise_fista_cpp", (DL_FUNC) &_rgsp_tv_denoise_fista_cpp, 6},
-    {"_rgsp_prox_graph_tv_cpp", (DL_FUNC) &_rgsp_prox_graph_tv_cpp, 9},
-    {"_rgsp_proj_simplex_cpp", (DL_FUNC) &_rgsp_proj_simplex_cpp, 1},
-    {"_rgsp_proj_simplex_rows_cpp", (DL_FUNC) &_rgsp_proj_simplex_rows_cpp, 1},
-    {"_rgsp_proj_l2_ball_cpp", (DL_FUNC) &_rgsp_proj_l2_ball_cpp, 2},
-    {"_rgsp_prox_box_cpp", (DL_FUNC) &_rgsp_prox_box_cpp, 3},
-    {"_rgsp_tikhonov_solve_cpp", (DL_FUNC) &_rgsp_tikhonov_solve_cpp, 5},
+    {"_graphsp_chebyshev_filter_ring_cpp", (DL_FUNC) &_graphsp_chebyshev_filter_ring_cpp, 4},
+    {"_graphsp_chebyshev_filter_cpp", (DL_FUNC) &_graphsp_chebyshev_filter_cpp, 4},
+    {"_graphsp_chebyshev_filter_xptr_cpp", (DL_FUNC) &_graphsp_chebyshev_filter_xptr_cpp, 4},
+    {"_graphsp_laplacian_sp_xptr_cpp", (DL_FUNC) &_graphsp_laplacian_sp_xptr_cpp, 1},
+    {"_graphsp_set_omp_threads_cpp", (DL_FUNC) &_graphsp_set_omp_threads_cpp, 1},
+    {"_graphsp_chebyshev_filter_omp_cpp", (DL_FUNC) &_graphsp_chebyshev_filter_omp_cpp, 6},
+    {"_graphsp_dense_mat_xptr_cpp", (DL_FUNC) &_graphsp_dense_mat_xptr_cpp, 1},
+    {"_graphsp_dense_matmul_xptr_cpp", (DL_FUNC) &_graphsp_dense_matmul_xptr_cpp, 2},
+    {"_graphsp_degree_cpp", (DL_FUNC) &_graphsp_degree_cpp, 1},
+    {"_graphsp_laplacian_cpp", (DL_FUNC) &_graphsp_laplacian_cpp, 3},
+    {"_graphsp_adjacency_ring_cpp", (DL_FUNC) &_graphsp_adjacency_ring_cpp, 2},
+    {"_graphsp_adjacency_grid2d_cpp", (DL_FUNC) &_graphsp_adjacency_grid2d_cpp, 3},
+    {"_graphsp_adjacency_grid3d_cpp", (DL_FUNC) &_graphsp_adjacency_grid3d_cpp, 4},
+    {"_graphsp_lanczos_filter_cpp", (DL_FUNC) &_graphsp_lanczos_filter_cpp, 4},
+    {"_graphsp_prox_l1_cpp", (DL_FUNC) &_graphsp_prox_l1_cpp, 2},
+    {"_graphsp_prox_tv1d_cpp", (DL_FUNC) &_graphsp_prox_tv1d_cpp, 2},
+    {"_graphsp_tv_denoise_fista_cpp", (DL_FUNC) &_graphsp_tv_denoise_fista_cpp, 6},
+    {"_graphsp_prox_graph_tv_cpp", (DL_FUNC) &_graphsp_prox_graph_tv_cpp, 9},
+    {"_graphsp_proj_simplex_cpp", (DL_FUNC) &_graphsp_proj_simplex_cpp, 1},
+    {"_graphsp_proj_simplex_rows_cpp", (DL_FUNC) &_graphsp_proj_simplex_rows_cpp, 1},
+    {"_graphsp_proj_l2_ball_cpp", (DL_FUNC) &_graphsp_proj_l2_ball_cpp, 2},
+    {"_graphsp_prox_box_cpp", (DL_FUNC) &_graphsp_prox_box_cpp, 3},
+    {"_graphsp_tikhonov_solve_cpp", (DL_FUNC) &_graphsp_tikhonov_solve_cpp, 5},
     {NULL, NULL, 0}
 };
 
-RcppExport void R_init_rgsp(DllInfo *dll) {
+RcppExport void R_init_graphsp(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
 }

@@ -12,16 +12,14 @@ scale_fill_gsp(palette = "viridis", direction = 1)
 \item{direction}{1 for normal direction, -1 for reversed}
 }
 \value{
-ggplot2 scale object
+A ggplot2 fill scale object, to be added to a ggplot with \code{+}.
 }
 \description{
 Get pre-defined fill scales for spectrogram and coefficient visualizations.
 }
 \examples{
-\dontrun{
 g <- graph_ring(12)
 W <- sgwt(g, rnorm(12))
 plot_wavelet_coeffs(W) + scale_fill_gsp("magma")
-}
 
 }

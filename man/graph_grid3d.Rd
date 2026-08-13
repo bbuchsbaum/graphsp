@@ -17,6 +17,12 @@ graph_grid3d(nx, ny, nz, periodic = FALSE, normalized = FALSE)
 
 \item{normalized}{logical; compute normalized Laplacian}
 }
+\value{
+a gsp_graph object
+}
 \description{
 3D grid graph (optionally torus)
+}
+\examples{
+g <- graph_grid3d(3, 3, 3)
 }

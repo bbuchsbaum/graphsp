@@ -35,3 +35,8 @@ list of filtered signals (one per mu)
 \description{
 Modulation / Gabor vertex-frequency transform
 }
+\examples{
+g <- graph_path(6)
+signal <- as.numeric(1:6)
+modulation_transform(g, signal, mus = c(0.5, 1.5), sigma = 0.5)
+}

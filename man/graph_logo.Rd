@@ -15,3 +15,6 @@ a \code{gsp_graph} with \code{coords} and \code{info} indices
 \description{
 GSP Logo graph (PyGSP dataset)
 }
+\examples{
+g <- graph_logo()
+}

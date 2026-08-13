@@ -21,16 +21,15 @@ plot_wavelet_coeffs(
 \item{palette}{color palette (default: "RdBu")}
 }
 \value{
-ggplot object
+A ggplot object showing a heatmap of wavelet coefficients
+(nodes x scales).
 }
 \description{
 Visualize SGWT coefficients as a heatmap (nodes x scales).
 }
 \examples{
-\dontrun{
 g <- graph_sensor(50, seed = 42)
 W <- sgwt(g, rnorm(50))
 plot_wavelet_coeffs(W)
-}
 
 }

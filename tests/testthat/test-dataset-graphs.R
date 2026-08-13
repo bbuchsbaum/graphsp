@@ -14,7 +14,7 @@ test_that("graph_minnesota loads the PyGSP Minnesota dataset graph", {
   expect_equal(nrow(g$coords), g$n)
   expect_equal(length(g$labels), g$n)
 
-  expect_true(rgsp:::.graph_is_connected(g$adjacency))
+  expect_true(graphsp:::.graph_is_connected(g$adjacency))
 
   # Connected variant is binarized.
   x <- g$adjacency@x

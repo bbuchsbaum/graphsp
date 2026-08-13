@@ -11,6 +11,14 @@ gabor_filter_bank(mus, sigma)
 
 \item{sigma}{bandwidth}
 }
+\value{
+list of kernel functions, one per entry of \code{mus}
+}
 \description{
 Gabor filter bank
+}
+\examples{
+bank <- gabor_filter_bank(mus = c(0.5, 1, 1.5), sigma = 0.5)
+length(bank)
+bank[[1]](c(0, 1, 2))
 }

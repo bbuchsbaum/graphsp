@@ -24,16 +24,15 @@ plot_spectrogram(
 \item{palette}{color palette (default: "viridis")}
 }
 \value{
-ggplot object
+A ggplot object showing a heatmap of per-node energy across
+scales (a vertex-frequency spectrogram).
 }
 \description{
 Visualize the vertex-frequency representation of a signal.
 }
 \examples{
-\dontrun{
 g <- graph_ring(30)
-signal <- sin(seq(0, 4*pi, length.out = 30))
+signal <- sin(seq(0, 4 * pi, length.out = 30))
 plot_spectrogram(g, signal, scales = c(0.5, 1, 2, 4, 8))
-}
 
 }

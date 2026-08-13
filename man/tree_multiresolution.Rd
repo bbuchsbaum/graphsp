@@ -36,3 +36,8 @@ Builds a multiresolution sequence from a tree by keeping even-depth vertices
 to its grandparent in the original tree. Edge weights are combined using a
 simple rule.
 }
+\examples{
+g <- graph_path(8)
+tm <- tree_multiresolution(g, levels = 2)
+length(tm$graphs)
+}

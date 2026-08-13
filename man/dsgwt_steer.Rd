@@ -73,6 +73,13 @@ Computes directional wavelet coefficients using orientation-steered
 graph Laplacians. Each direction produces a separate set of coefficients
 capturing structure aligned with that orientation.
 }
+\examples{
+g <- graph_grid2d(4, 4)
+signal <- rnorm(16)
+res <- dsgwt_steer(g, signal, n_directions = 2, scales = c(1, 2), K = 15)
+dim(res$coeffs)
+
+}
 \seealso{
 \code{\link[=dsgwt_riesz]{dsgwt_riesz()}}, \code{\link[=sgwt]{sgwt()}}, \code{\link[=graph_steerable_family]{graph_steerable_family()}}
 }

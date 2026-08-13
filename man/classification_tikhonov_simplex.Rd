@@ -49,3 +49,8 @@ masking operator (observed rows).
 This is a port of \code{pygsp.learning.classification_tikhonov_simplex} using a
 projected (proximal) gradient method.
 }
+\examples{
+g <- graph_path(6)
+y <- c(1, NA, NA, 2, NA, NA)
+classification_tikhonov_simplex(g, y, tau = 0.1, maxit = 20)
+}

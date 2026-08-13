@@ -5,7 +5,7 @@ test_that("cheby cache hit/miss counts stable across repeated steer calls", {
   scales <- c(1, 2)
 
   cheby_cache_clear()
-  cache_env <- get(".cheby_cache", envir = asNamespace("rgsp"))
+  cache_env <- get(".cheby_cache", envir = asNamespace("graphsp"))
   count_keys <- function() length(ls(envir = cache_env))
 
   dsgwt_steer(g, x, n_directions = 2, scales = scales,

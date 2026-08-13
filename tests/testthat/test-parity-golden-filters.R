@@ -10,7 +10,7 @@ test_that("Golden heat filter on Ring(12): kernel at eigenvalues", {
   scale <- entry$scale
 
   # PyGSP: exp(-scale * lambda / lmax)
-  # rgsp:  exp(-t * lambda) with t = scale / lmax
+  # graphsp:  exp(-t * lambda) with t = scale / lmax
   t_rgsp <- pygsp_heat_to_rgsp(scale, lmax_py)
   kern <- kernel_heat(t_rgsp)
   kernel_r <- kern(eig)

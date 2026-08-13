@@ -3,12 +3,12 @@
 # Usage:
 #   Rscript inst/bench/bench_wavelets.R
 #
-# Compares rgsp spectral graph wavelet transform against PyGSP
+# Compares graphsp spectral graph wavelet transform against PyGSP
 
 suppressPackageStartupMessages({
   library(bench)
   library(Matrix)
-  library(rgsp)
+  library(graphsp)
 })
 
 # Try to load PyGSP for comparison

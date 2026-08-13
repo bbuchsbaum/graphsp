@@ -17,14 +17,14 @@
 #'   - "random": random 2D coordinates
 #'   - "circle" or "ring": nodes arranged in a circle
 #'   - "grid": grid layout (for grid graphs)
-#'   - "spectral": Laplacian eigenmap (uses 2nd and 3rd eigenvectors
+#'   - "spectral": Laplacian eigenmap (uses 2nd and 3rd eigenvectors)
 #'   - numeric matrix: custom coordinates (n x 2 or n x 3)
 #' @param dim integer; 2 or 3 for 2D/3D layouts (default: 2)
 #' @param seed random seed for reproducible layouts
 #' @param ... additional arguments passed to layout algorithms
 #'
-#' @return gsp_graph with updated coords field
-#' @export
+#' @return A `gsp_graph` object identical to `g`, with the `coords` field set
+#'   to an n x `dim` matrix of node coordinates.
 #'
 #' @examples
 #' g <- graph_erdos_renyi(30, 0.2, seed = 42)
@@ -34,6 +34,7 @@
 #' # Spectral layout uses graph structure
 #' g <- graph_set_coords(g, "spectral")
 #'
+#' @export
 graph_set_coords <- function(g, kind = "spring", dim = 2, seed = NULL, ...) {
   if (!inherits(g, "gsp_graph")) {
     stop("'g' must be a gsp_graph object")
@@ -92,7 +93,7 @@ if (is.numeric(kind) && !is.null(dim(kind))) {
 #' @param n number of nodes
 #' @param dim 2 or 3
 #' @return matrix of coordinates
-#' @keywords internal
+#' @noRd
 layout_random <- function(n, dim = 2) {
   matrix(runif(n * dim), nrow = n, ncol = dim)
 }
@@ -101,7 +102,7 @@ layout_random <- function(n, dim = 2) {
 #' Circle/Ring Layout
 #' @param n number of nodes
 #' @return matrix of 2D coordinates
-#' @keywords internal
+#' @noRd
 layout_circle <- function(n) {
   angles <- seq(0, 2 * pi, length.out = n + 1)[-(n + 1)]
   cbind(cos(angles), sin(angles))
@@ -111,7 +112,7 @@ layout_circle <- function(n) {
 #' Line Layout
 #' @param n number of nodes
 #' @return matrix of 2D coordinates
-#' @keywords internal
+#' @noRd
 layout_line <- function(n) {
   cbind(seq_len(n), rep(0, n))
 }
@@ -120,7 +121,7 @@ layout_line <- function(n) {
 #' Grid Layout (for grid graphs)
 #' @param g graph object
 #' @return matrix of coordinates
-#' @keywords internal
+#' @noRd
 layout_grid <- function(g) {
   # If coords already exist (from grid construction), use them
  if (!is.null(g$coords)) {
@@ -140,7 +141,7 @@ layout_grid <- function(g) {
 #' @param g graph object
 #' @param dim 2 or 3
 #' @return matrix of coordinates
-#' @keywords internal
+#' @noRd
 layout_spectral <- function(g, dim = 2) {
   # Use 2nd through (dim+1)th eigenvectors
   eig <- graph_eigenpairs(g, k = dim + 1)
@@ -159,7 +160,7 @@ layout_spectral <- function(g, dim = 2) {
 #' @param k optimal distance between nodes (default: auto)
 #' @param temp initial temperature (default: 0.1)
 #' @return matrix of coordinates
-#' @keywords internal
+#' @noRd
 layout_spring <- function(g, dim = 2, iterations = 50, k = NULL, temp = 0.1) {
   n <- g$n
   A <- g$adjacency
@@ -229,12 +230,20 @@ layout_spring <- function(g, dim = 2, iterations = 50, k = NULL, temp = 0.1) {
 # ==============================================================================
 
 #' Check if ggplot2 is available
-#' @keywords internal
+#' @noRd
 check_ggplot2 <- function() {
   if (!requireNamespace("ggplot2", quietly = TRUE)) {
     stop("Package 'ggplot2' is required for plotting. ",
          "Install it with: install.packages('ggplot2')")
   }
+}
+
+# ggplot2's default discrete hue palette, reimplemented so the package does not
+# need to reach into scales:: (an indirect dependency).
+gg_hue_pal <- function(n) {
+  if (n < 1) return(character(0))
+  hues <- seq(15, 375 - 360 / n, length.out = n) %% 360
+  grDevices::hcl(h = hues, c = 100, l = 65)
 }
 
 
@@ -257,23 +266,22 @@ check_ggplot2 <- function() {
 #' @param title plot title
 #' @param seed random seed for layout
 #'
-#' @return ggplot object
-#' @export
+#' @return A ggplot object showing the graph layout, with edges as line
+#'   segments and nodes as points (colored by `signal`, if supplied).
 #'
 #' @examples
-#' \dontrun{
 #' g <- graph_sensor(50, seed = 42)
 #' plot_graph(g)
 #'
 #' # With signal as color
-#' signal <- sin(seq(0, 2*pi, length.out = 50))
+#' signal <- sin(seq(0, 2 * pi, length.out = 50))
 #' plot_graph(g, signal = signal, palette = "RdBu")
 #'
 #' # Custom layout
-#' g <- graph_ring(20)
-#' plot_graph(g, layout = "circle")
-#' }
+#' g2 <- graph_ring(20)
+#' plot_graph(g2, layout = "circle")
 #'
+#' @export
 plot_graph <- function(g,
                        signal = NULL,
                        vertex_size = 3,
@@ -413,16 +421,15 @@ plot_graph <- function(g,
 #' @param signal numeric vector of signal values
 #' @param ... additional arguments passed to plot_graph
 #'
-#' @return ggplot object
-#' @export
+#' @return A ggplot object showing the graph with signal values mapped to
+#'   node color (see [plot_graph()]).
 #'
 #' @examples
-#' \dontrun{
 #' g <- graph_sensor(100, seed = 42)
 #' signal <- rnorm(100)
 #' plot_signal(g, signal)
-#' }
 #'
+#' @export
 plot_signal <- function(g, signal, ...) {
   plot_graph(g, signal = signal, ...)
 }
@@ -440,11 +447,10 @@ plot_signal <- function(g, signal, ...) {
 #' @param labels logical; add legend labels (default: TRUE if multiple kernels)
 #' @param title plot title
 #'
-#' @return ggplot object
-#' @export
+#' @return A ggplot object showing the spectral response curve(s) of the
+#'   given kernel(s) over `[0, lmax]`.
 #'
 #' @examples
-#' \dontrun{
 #' # Single kernel
 #' plot_filter_response(kernel_heat(1), lmax = 4)
 #'
@@ -452,8 +458,8 @@ plot_signal <- function(g, signal, ...) {
 #' g <- graph_ring(20)
 #' bank <- mexican_hat_wavelet_bank(g, n_scales = 4)
 #' plot_filter_response(bank, lmax = lambda_max(g), show_sum = TRUE)
-#' }
 #'
+#' @export
 plot_filter_response <- function(kernels,
                                   lmax,
                                   n = 200,
@@ -506,7 +512,7 @@ plot_filter_response <- function(kernels,
                               levels = c(filter_levels, sum_label))
     n_filters_unique <- length(filter_levels)
     color_vals <- stats::setNames(
-      c(scales::hue_pal()(n_filters_unique), "black"),
+      c(gg_hue_pal(n_filters_unique), "black"),
       c(filter_levels, sum_label)
     )
     linetype_vals <- stats::setNames(
@@ -583,16 +589,15 @@ plot_filter_response <- function(kernels,
 #' @param title plot title
 #' @param palette color palette (default: "RdBu")
 #'
-#' @return ggplot object
-#' @export
+#' @return A ggplot object showing a heatmap of wavelet coefficients
+#'   (nodes x scales).
 #'
 #' @examples
-#' \dontrun{
 #' g <- graph_sensor(50, seed = 42)
 #' W <- sgwt(g, rnorm(50))
 #' plot_wavelet_coeffs(W)
-#' }
 #'
+#' @export
 plot_wavelet_coeffs <- function(W, signal_idx = 1, title = "Wavelet Coefficients",
                                  palette = "RdBu") {
   check_ggplot2()
@@ -643,16 +648,15 @@ plot_wavelet_coeffs <- function(W, signal_idx = 1, title = "Wavelet Coefficients
 #' @param W sgwt_coeffs object from sgwt()
 #' @param title plot title
 #'
-#' @return ggplot object
-#' @export
+#' @return A ggplot object showing a bar chart of the percentage of signal
+#'   energy in each wavelet scale.
 #'
 #' @examples
-#' \dontrun{
 #' g <- graph_sensor(50, seed = 42)
 #' W <- sgwt(g, rnorm(50))
 #' plot_band_energy(W)
-#' }
 #'
+#' @export
 plot_band_energy <- function(W, title = "Wavelet Energy by Scale") {
   check_ggplot2()
 
@@ -686,16 +690,15 @@ plot_band_energy <- function(W, title = "Wavelet Energy by Scale") {
 #' @param title plot title
 #' @param palette color palette (default: "viridis")
 #'
-#' @return ggplot object
-#' @export
+#' @return A ggplot object showing a heatmap of per-node energy across
+#'   scales (a vertex-frequency spectrogram).
 #'
 #' @examples
-#' \dontrun{
 #' g <- graph_ring(30)
-#' signal <- sin(seq(0, 4*pi, length.out = 30))
+#' signal <- sin(seq(0, 4 * pi, length.out = 30))
 #' plot_spectrogram(g, signal, scales = c(0.5, 1, 2, 4, 8))
-#' }
 #'
+#' @export
 plot_spectrogram <- function(g, signal, scales = NULL, title = "Graph Spectrogram",
                               palette = "viridis") {
   check_ggplot2()
@@ -736,16 +739,15 @@ plot_spectrogram <- function(g, signal, scales = NULL, title = "Graph Spectrogra
 #' @param preset one of "default", "minimal", "dark", "publication"
 #' @param base_size base font size
 #'
-#' @return ggplot2 theme object
-#' @export
+#' @return A ggplot2 theme object (as returned by `ggplot2::theme()`), to be
+#'   added to a ggplot with `+`.
 #'
 #' @examples
-#' \dontrun{
 #' g <- graph_ring(20)
 #' g <- graph_set_coords(g, "circle")
 #' plot_graph(g) + theme_gsp("minimal")
-#' }
 #'
+#' @export
 theme_gsp <- function(preset = "default", base_size = 11) {
   check_ggplot2()
 
@@ -787,17 +789,15 @@ theme_gsp <- function(preset = "default", base_size = 11) {
 #' @param direction 1 for normal direction, -1 for reversed
 #' @param midpoint for diverging scales, the value at the midpoint (default: 0)
 #'
-#' @return ggplot2 scale object
-#' @export
+#' @return A ggplot2 colour scale object, to be added to a ggplot with `+`.
 #'
 #' @examples
-#' \dontrun{
 #' g <- graph_ring(20)
 #' g <- graph_set_coords(g, "circle")
-#' signal <- sin(seq(0, 2*pi, length.out = 20))
+#' signal <- sin(seq(0, 2 * pi, length.out = 20))
 #' plot_signal(g, signal) + scale_signal("diverging")
-#' }
 #'
+#' @export
 scale_signal <- function(palette = "viridis", direction = 1, midpoint = 0) {
   check_ggplot2()
 
@@ -824,16 +824,14 @@ scale_signal <- function(palette = "viridis", direction = 1, midpoint = 0) {
 #' @param palette one of "viridis", "spectral", "magma", "inferno", "plasma"
 #' @param direction 1 for normal direction, -1 for reversed
 #'
-#' @return ggplot2 scale object
-#' @export
+#' @return A ggplot2 fill scale object, to be added to a ggplot with `+`.
 #'
 #' @examples
-#' \dontrun{
 #' g <- graph_ring(12)
 #' W <- sgwt(g, rnorm(12))
 #' plot_wavelet_coeffs(W) + scale_fill_gsp("magma")
-#' }
 #'
+#' @export
 scale_fill_gsp <- function(palette = "viridis", direction = 1) {
   check_ggplot2()
 
@@ -854,16 +852,15 @@ scale_fill_gsp <- function(palette = "viridis", direction = 1) {
 #'
 #' @param position one of "right", "left", "top", "bottom", "none"
 #'
-#' @return ggplot2 theme element for legend position
-#' @export
+#' @return A ggplot2 theme object (as returned by `ggplot2::theme()`) that
+#'   sets the legend position, to be added to a ggplot with `+`.
 #'
 #' @examples
-#' \dontrun{
 #' g <- graph_ring(20)
 #' g <- graph_set_coords(g, "circle")
 #' plot_graph(g, signal = rnorm(20)) + legend_position("bottom")
-#' }
 #'
+#' @export
 legend_position <- function(position = "right") {
   check_ggplot2()
   ggplot2::theme(legend.position = position)
@@ -878,16 +875,15 @@ legend_position <- function(position = "right") {
 #' @param subtitle optional subtitle
 #' @param caption optional caption (appears at bottom)
 #'
-#' @return ggplot2 labs object
-#' @export
+#' @return A ggplot2 labs object (as returned by `ggplot2::labs()`), to be
+#'   added to a ggplot with `+`.
 #'
 #' @examples
-#' \dontrun{
 #' g <- graph_sensor(50, seed = 42)
 #' g <- graph_set_coords(g, "spring")
 #' plot_graph(g) + graph_title("Sensor Network", "n = 50 nodes")
-#' }
 #'
+#' @export
 graph_title <- function(title, subtitle = NULL, caption = NULL) {
   check_ggplot2()
   ggplot2::labs(title = title, subtitle = subtitle, caption = caption)

@@ -10,7 +10,7 @@
 suppressPackageStartupMessages({
   library(bench)
   library(Matrix)
-  library(rgsp)
+  library(graphsp)
   library(reticulate)
 })
 

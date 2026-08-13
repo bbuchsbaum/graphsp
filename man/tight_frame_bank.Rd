@@ -9,8 +9,16 @@ tight_frame_bank(edges)
 \arguments{
 \item{edges}{monotone increasing vector of cutoff edges (len >=2)}
 }
+\value{
+list of kernel functions, one per band
+}
 \description{
 Creates a partition-of-unity filter bank using half-cosine / half-sine
 transitions at each edge.  For K+1 edges the bank contains K filters
 whose squared responses sum to 1 everywhere.
+}
+\examples{
+bank <- tight_frame_bank(c(0, 1, 2, 4))
+length(bank)
+bank[[1]](c(0, 1, 2))
 }

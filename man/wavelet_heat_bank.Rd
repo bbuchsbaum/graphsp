@@ -9,6 +9,14 @@ wavelet_heat_bank(scales)
 \arguments{
 \item{scales}{numeric vector of scales}
 }
+\value{
+list of kernel functions, one per scale
+}
 \description{
 Heat wavelet bank at given scales
+}
+\examples{
+bank <- wavelet_heat_bank(c(1, 2, 4))
+length(bank)
+bank[[1]](c(0, 1, 2))
 }

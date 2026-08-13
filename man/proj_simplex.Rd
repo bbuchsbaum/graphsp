@@ -9,6 +9,12 @@ proj_simplex(y)
 \arguments{
 \item{y}{numeric vector}
 }
+\value{
+numeric vector, same length as \code{y}, projected onto the probability simplex
+}
 \description{
 Simplex projection
+}
+\examples{
+proj_simplex(c(0.2, 0.5, -0.1))
 }

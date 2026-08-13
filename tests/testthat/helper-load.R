@@ -1,11 +1,12 @@
 # Ensure package code is available for tests
 # During R CMD check, the package is already installed
-library(rgsp)
+library(graphsp)
 
 # If reticulate is present, prefer the vendored ./pygsp tree with the system
 # Python before eager initialization. This keeps live parity tests runnable in
 # clean environments where PyGSP is not installed site-wide.
-if (requireNamespace("reticulate", quietly = TRUE)) {
+if (identical(Sys.getenv("NOT_CRAN"), "true") &&
+    requireNamespace("reticulate", quietly = TRUE)) {
   pygsp_candidates <- c("pygsp", file.path("..", "pygsp"), file.path("..", "..", "pygsp"))
   vendored_pygsp <- ""
   for (candidate in pygsp_candidates) {

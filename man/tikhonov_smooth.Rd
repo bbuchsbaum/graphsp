@@ -19,6 +19,14 @@ tikhonov_smooth(g, b, tau, tol = 1e-06, maxit = 1000, threads = NULL)
 
 \item{threads}{optional number of threads (reserved for future parallel solver)}
 }
+\value{
+numeric vector (or matrix), same shape as \code{b}, solving \verb{(I + tau*L) x = b}
+}
 \description{
 Tikhonov smoothing: solve (I + tau L) x = b
+}
+\examples{
+g <- graph_path(6)
+b <- c(1, 5, 2, 8, 3, 9)
+tikhonov_smooth(g, b, tau = 0.5)
 }

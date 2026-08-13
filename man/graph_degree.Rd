@@ -15,3 +15,7 @@ numeric vector of node degrees
 \description{
 Get (and cache) degree vector.
 }
+\examples{
+g <- graph_path(6)
+d <- graph_degree(g)
+}

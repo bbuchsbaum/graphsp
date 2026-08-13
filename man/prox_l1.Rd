@@ -11,6 +11,12 @@ prox_l1(x, tau)
 
 \item{tau}{threshold parameter}
 }
+\value{
+numeric matrix, same shape as \code{x}, after soft-thresholding
+}
 \description{
 L1 soft-threshold (proximal)
+}
+\examples{
+prox_l1(c(-2, -0.1, 0.3, 2), tau = 0.5)
 }

@@ -46,3 +46,8 @@ Laplacian approximately preserves the quadratic form.
 This is a practical, R-native approximation intended to reduce \code{nnz} and
 speed up downstream routines (Chebyshev filtering, TV, diffusion, etc.).
 }
+\examples{
+g <- graph_grid2d(5, 5)
+gs <- graph_sparsify_spectral(g, epsilon = 0.5, seed = 1)
+gs$n
+}

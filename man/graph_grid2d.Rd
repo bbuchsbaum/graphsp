@@ -15,6 +15,12 @@ graph_grid2d(nrow, ncol, periodic = FALSE, normalized = FALSE)
 
 \item{normalized}{logical; compute normalized Laplacian}
 }
+\value{
+a gsp_graph object
+}
 \description{
 2D grid graph (optionally torus)
+}
+\examples{
+g <- graph_grid2d(4, 4)
 }

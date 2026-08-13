@@ -20,3 +20,6 @@ integer block size (columns)
 Chooses a column block size so that filtering a probe block uses roughly
 \code{target_mb} of RAM (in doubles), capped by the number of probe vectors.
 }
+\examples{
+default_probe_block_cols(1000, 200)
+}

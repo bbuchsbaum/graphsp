@@ -11,6 +11,12 @@ prox_tv1d(y, lambda)
 
 \item{lambda}{weight}
 }
+\value{
+numeric vector, same length as \code{y}, denoised via 1D TV proximal
+}
 \description{
 1D total variation proximal
+}
+\examples{
+prox_tv1d(c(1, 3, 2, 8, 7, 6), lambda = 1)
 }

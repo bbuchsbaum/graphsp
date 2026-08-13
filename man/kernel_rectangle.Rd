@@ -17,3 +17,7 @@ kernel function
 \description{
 Rectangular pass-band
 }
+\examples{
+k <- kernel_rectangle(low = 0.5, high = 2)
+k(c(0, 1, 2, 5))
+}

@@ -25,5 +25,12 @@ into \code{g$coords} (if present).}
 A \code{gsp_graph}.
 }
 \description{
-Converts a Python NetworkX graph to an \code{rgsp} \code{gsp_graph} via \code{reticulate}.
+Converts a Python NetworkX graph to an \code{graphsp} \code{gsp_graph} via \code{reticulate}.
+}
+\examples{
+\dontshow{if (requireNamespace("reticulate", quietly = TRUE) && reticulate::py_available(initialize = FALSE) && reticulate::py_module_available("networkx")) withAutoprint(\{ # examplesIf}
+g <- graph_path(5)
+g_nx <- graph_to_networkx(g)
+g2 <- graph_from_networkx(g_nx)
+\dontshow{\}) # examplesIf}
 }

@@ -28,9 +28,11 @@
   data <- np$array(as.numeric(A@x))
   indices <- np$array(as.integer(A@i))
   indptr <- np$array(as.integer(A@p))
-  shape <- reticulate::tuple(as.integer(dim(A)))
+  # Pass dimensions as separate arguments: tuple(int_vector) creates a
+  # 1-tuple wrapping the vector, which scipy rejects.
+  shape <- reticulate::tuple(as.integer(dim(A)[1L]), as.integer(dim(A)[2L]))
 
-  sp$csc_matrix(reticulate::tuple(list(data, indices, indptr)), shape = shape)
+  sp$csc_matrix(reticulate::tuple(data, indices, indptr), shape = shape)
 }
 
 .dgC_from_scipy_csc <- function(S) {
@@ -45,13 +47,16 @@
 
 #' Export a graph to NetworkX
 #'
-#' Converts an `rgsp` graph to a Python NetworkX graph via `reticulate`.
+#' Converts an `graphsp` graph to a Python NetworkX graph via `reticulate`.
 #' Edge weights are stored under the standard NetworkX edge attribute `"weight"`.
 #'
 #' @param g A `gsp_graph`.
 #' @param include_coords If `TRUE` and `g$coords` is present, store coordinates
 #'   as node attribute `"coords"`.
 #' @return A NetworkX graph object (Python).
+#' @examplesIf requireNamespace("reticulate", quietly = TRUE) && reticulate::py_available(initialize = FALSE) && reticulate::py_module_available("networkx")
+#' g <- graph_path(5)
+#' g_nx <- graph_to_networkx(g)
 #' @export
 graph_to_networkx <- function(g, include_coords = TRUE) {
   if (!inherits(g, "gsp_graph")) stop("'g' must be a gsp_graph", call. = FALSE)
@@ -71,9 +76,14 @@ graph_to_networkx <- function(g, include_coords = TRUE) {
 
   if (isTRUE(include_coords) && !is.null(g$coords)) {
     coords <- as.matrix(g$coords)
-    attr_list <- lapply(seq_len(nrow(coords)), function(i) as.numeric(coords[i, ]))
-    names(attr_list) <- as.character(seq_len(nrow(coords)) - 1L)
-    nx$set_node_attributes(g_nx, attr_list, name = "coords")
+    # Node keys must be Python ints (matching the node ids created by
+    # from_scipy_sparse_array); string keys are silently ignored.
+    attr_dict <- reticulate::py_dict(
+      keys = as.integer(seq_len(nrow(coords)) - 1L),
+      values = lapply(seq_len(nrow(coords)), function(i) as.numeric(coords[i, ])),
+      convert = FALSE
+    )
+    nx$set_node_attributes(g_nx, attr_dict, name = "coords")
   }
 
   g_nx
@@ -81,7 +91,7 @@ graph_to_networkx <- function(g, include_coords = TRUE) {
 
 #' Import a graph from NetworkX
 #'
-#' Converts a Python NetworkX graph to an `rgsp` `gsp_graph` via `reticulate`.
+#' Converts a Python NetworkX graph to an `graphsp` `gsp_graph` via `reticulate`.
 #'
 #' @param graph A NetworkX graph object (Python).
 #' @param weight Edge attribute name to use as weights (default `"weight"`).
@@ -89,6 +99,10 @@ graph_to_networkx <- function(g, include_coords = TRUE) {
 #' @param include_coords If `TRUE`, attempt to import node attribute `"coords"`
 #'   into `g$coords` (if present).
 #' @return A `gsp_graph`.
+#' @examplesIf requireNamespace("reticulate", quietly = TRUE) && reticulate::py_available(initialize = FALSE) && reticulate::py_module_available("networkx")
+#' g <- graph_path(5)
+#' g_nx <- graph_to_networkx(g)
+#' g2 <- graph_from_networkx(g_nx)
 #' @export
 graph_from_networkx <- function(graph,
                                 weight = "weight",
@@ -109,13 +123,15 @@ graph_from_networkx <- function(graph,
 
   coords <- NULL
   if (isTRUE(include_coords)) {
-    has_coords <- tryCatch({
-      graph$nodes[[0]]$get("coords", NULL) != reticulate::py_none()
-    }, error = function(e) FALSE)
-    if (isTRUE(has_coords)) {
-      n <- as.integer(graph$number_of_nodes())
-      coords_list <- lapply(0:(n - 1L), function(i) graph$nodes[[i]]$get("coords"))
-      coords <- do.call(rbind, lapply(coords_list, function(v) as.numeric(v)))
+    n <- as.integer(graph$number_of_nodes())
+    attrs <- tryCatch(
+      reticulate::py_to_r(nx$get_node_attributes(graph, "coords")),
+      error = function(e) NULL
+    )
+    if (length(attrs) == n) {
+      ord <- order(as.integer(names(attrs)))
+      coords <- do.call(rbind, lapply(attrs[ord], as.numeric))
+      dimnames(coords) <- NULL
     }
   }
 
@@ -124,11 +140,14 @@ graph_from_networkx <- function(graph,
 
 #' Export a graph to graph-tool
 #'
-#' Converts an `rgsp` graph to a Python graph-tool graph via `reticulate`.
+#' Converts an `graphsp` graph to a Python graph-tool graph via `reticulate`.
 #' Edge weights are stored under edge property `"weight"`.
 #'
 #' @param g A `gsp_graph`.
 #' @return A graph-tool graph object (Python).
+#' @examplesIf requireNamespace("reticulate", quietly = TRUE) && reticulate::py_available(initialize = FALSE) && reticulate::py_module_available("graph_tool")
+#' g <- graph_path(5)
+#' g_gt <- graph_to_graphtool(g)
 #' @export
 graph_to_graphtool <- function(g) {
   if (!inherits(g, "gsp_graph")) stop("'g' must be a gsp_graph", call. = FALSE)
@@ -156,12 +175,16 @@ graph_to_graphtool <- function(g) {
 
 #' Import a graph from graph-tool
 #'
-#' Converts a Python graph-tool graph to an `rgsp` `gsp_graph` via `reticulate`.
+#' Converts a Python graph-tool graph to an `graphsp` `gsp_graph` via `reticulate`.
 #'
 #' @param graph A graph-tool graph object (Python).
 #' @param weight Edge property name to use as weights (default `"weight"`).
 #' @param normalized Logical; whether the returned graph uses a normalized Laplacian.
 #' @return A `gsp_graph`.
+#' @examplesIf requireNamespace("reticulate", quietly = TRUE) && reticulate::py_available(initialize = FALSE) && reticulate::py_module_available("graph_tool")
+#' g <- graph_path(5)
+#' g_gt <- graph_to_graphtool(g)
+#' g2 <- graph_from_graphtool(g_gt)
 #' @export
 graph_from_graphtool <- function(graph, weight = "weight", normalized = FALSE) {
   .require_py_module("graph_tool")
@@ -203,6 +226,12 @@ graph_from_graphtool <- function(graph, weight = "weight", normalized = FALSE) {
 #' @param backend Backend: `"networkx"` or `"graph-tool"` (default `"networkx"`).
 #' @param include_coords If `TRUE`, include `coords` as node attributes (may not
 #'   be supported by all formats/writers).
+#' @return The output `path`, invisibly.
+#' @examplesIf requireNamespace("reticulate", quietly = TRUE) && reticulate::py_available(initialize = FALSE) && reticulate::py_module_available("networkx")
+#' g <- graph_path(5)
+#' out <- tempfile(fileext = ".graphml")
+#' graph_save(g, out, fmt = "graphml")
+#' file.remove(out)
 #' @export
 graph_save <- function(g,
                        path,
@@ -242,6 +271,13 @@ graph_save <- function(g,
 #' @param backend Backend: `"networkx"` or `"graph-tool"` (default `"networkx"`).
 #' @param weight Weight attribute/property name (default `"weight"`).
 #' @param normalized Logical; whether the returned graph uses a normalized Laplacian.
+#' @return A `gsp_graph`.
+#' @examplesIf requireNamespace("reticulate", quietly = TRUE) && reticulate::py_available(initialize = FALSE) && reticulate::py_module_available("networkx")
+#' g <- graph_path(5)
+#' out <- tempfile(fileext = ".graphml")
+#' graph_save(g, out, fmt = "graphml")
+#' g2 <- graph_load(out, fmt = "graphml")
+#' file.remove(out)
 #' @export
 graph_load <- function(path,
                        fmt = c("graphml", "gexf", "gml"),

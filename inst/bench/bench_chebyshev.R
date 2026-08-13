@@ -3,7 +3,7 @@
 # Usage:
 #   Rscript inst/bench/bench_chebyshev.R
 #
-# Compares rgsp Chebyshev polynomial filtering against PyGSP for various:
+# Compares graphsp Chebyshev polynomial filtering against PyGSP for various:
 # - Graph sizes
 # - Filter orders (K)
 # - Number of signals
@@ -12,7 +12,7 @@
 suppressPackageStartupMessages({
   library(bench)
   library(Matrix)
-  library(rgsp)
+  library(graphsp)
   library(reticulate)
 })
 

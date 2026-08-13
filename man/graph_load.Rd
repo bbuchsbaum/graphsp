@@ -23,6 +23,18 @@ graph_load(
 
 \item{normalized}{Logical; whether the returned graph uses a normalized Laplacian.}
 }
+\value{
+A \code{gsp_graph}.
+}
 \description{
 Convenience wrapper around Python NetworkX / graph-tool readers.
+}
+\examples{
+\dontshow{if (requireNamespace("reticulate", quietly = TRUE) && reticulate::py_available(initialize = FALSE) && reticulate::py_module_available("networkx")) withAutoprint(\{ # examplesIf}
+g <- graph_path(5)
+out <- tempfile(fileext = ".graphml")
+graph_save(g, out, fmt = "graphml")
+g2 <- graph_load(out, fmt = "graphml")
+file.remove(out)
+\dontshow{\}) # examplesIf}
 }

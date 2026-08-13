@@ -13,6 +13,13 @@ graph_ring(n, periodic = TRUE, normalized = FALSE)
 
 \item{normalized}{logical; compute normalized Laplacian}
 }
+\value{
+a gsp_graph object
+}
 \description{
 Ring (or path) graph
+}
+\examples{
+g <- graph_ring(8)
+g_path <- graph_ring(8, periodic = FALSE)
 }

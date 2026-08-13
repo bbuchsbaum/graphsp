@@ -1,4 +1,4 @@
 library(testthat)
-library(rgsp)
+library(graphsp)
 
-test_check("rgsp")
+test_check("graphsp")

@@ -21,6 +21,14 @@ tv_denoise(g, y, lambda, maxit = 300, tau = 0.5, sigma = 0.5, tol = 1e-06)
 
 \item{tol}{stopping tolerance}
 }
+\value{
+numeric vector of length \code{g$n}, the graph-TV denoised signal
+}
 \description{
 Graph TV denoising via primal-dual (Chambolle-Pock)
+}
+\examples{
+g <- graph_path(6)
+y <- c(1, 5, 2, 8, 3, 9)
+tv_denoise(g, y, lambda = 0.1, maxit = 20)
 }

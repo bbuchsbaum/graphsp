@@ -15,3 +15,8 @@ the graph with spectral cache cleared
 \description{
 Invalidate cached spectra (eigenpairs, lambda_max, Chebyshev coeffs)
 }
+\examples{
+g <- graph_path(5)
+lambda_max(g)
+g <- graph_cache_invalidate_spectra(g)
+}

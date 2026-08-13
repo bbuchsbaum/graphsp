@@ -17,3 +17,7 @@ Convenience helper that clears Laplacian/degree, spectral radius, eigenpairs,
 frame bounds, and any hash used for cache keys. Intended for use after
 modifying adjacency/weights.
 }
+\examples{
+g <- graph_path(5)
+g <- graph_invalidate_cache(g)
+}

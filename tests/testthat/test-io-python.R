@@ -5,6 +5,7 @@ test_that("graph-tool export helper is byte-compilable", {
 })
 
 skip_if_no_networkx <- function() {
+  testthat::skip_on_cran()
   if (!requireNamespace("reticulate", quietly = TRUE)) {
     testthat::skip("reticulate not installed")
   }

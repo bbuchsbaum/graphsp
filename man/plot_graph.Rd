@@ -51,23 +51,22 @@ plot_graph(
 \item{seed}{random seed for layout}
 }
 \value{
-ggplot object
+A ggplot object showing the graph layout, with edges as line
+segments and nodes as points (colored by \code{signal}, if supplied).
 }
 \description{
 Visualize a graph using ggplot2, optionally showing a signal as node color.
 }
 \examples{
-\dontrun{
 g <- graph_sensor(50, seed = 42)
 plot_graph(g)
 
 # With signal as color
-signal <- sin(seq(0, 2*pi, length.out = 50))
+signal <- sin(seq(0, 2 * pi, length.out = 50))
 plot_graph(g, signal = signal, palette = "RdBu")
 
 # Custom layout
-g <- graph_ring(20)
-plot_graph(g, layout = "circle")
-}
+g2 <- graph_ring(20)
+plot_graph(g2, layout = "circle")
 
 }

@@ -17,3 +17,10 @@ invisibly returns the object
 \description{
 Print method for dsgwt_riesz
 }
+\examples{
+g <- graph_path(8)
+signal <- rnorm(8)
+res <- dsgwt_riesz(g, signal, scales = c(1, 2), K = 15)
+print(res)
+
+}

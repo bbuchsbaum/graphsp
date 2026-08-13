@@ -17,5 +17,12 @@ graph_from_graphtool(graph, weight = "weight", normalized = FALSE)
 A \code{gsp_graph}.
 }
 \description{
-Converts a Python graph-tool graph to an \code{rgsp} \code{gsp_graph} via \code{reticulate}.
+Converts a Python graph-tool graph to an \code{graphsp} \code{gsp_graph} via \code{reticulate}.
+}
+\examples{
+\dontshow{if (requireNamespace("reticulate", quietly = TRUE) && reticulate::py_available(initialize = FALSE) && reticulate::py_module_available("graph_tool")) withAutoprint(\{ # examplesIf}
+g <- graph_path(5)
+g_gt <- graph_to_graphtool(g)
+g2 <- graph_from_graphtool(g_gt)
+\dontshow{\}) # examplesIf}
 }

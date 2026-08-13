@@ -1,4 +1,4 @@
-# Benchmark local rgsp working tree vs vendored PyGSP on matched operations.
+# Benchmark local graphsp working tree vs vendored PyGSP on matched operations.
 #
 # Usage:
 #   Rscript inst/bench/bench_pygsp_compare.R

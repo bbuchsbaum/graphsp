@@ -15,6 +15,18 @@ chebyshev_filter(g, signal, coeffs, lambda_max_opt = NULL)
 
 \item{lambda_max_opt}{optional precomputed lambda_max}
 }
+\value{
+filtered signal (vector or matrix, same shape as \code{signal})
+}
 \description{
-Chebyshev polynomial filtering
+Low-level primitive that applies a filter to a graph signal from
+precomputed Chebyshev coefficients. Most users should call
+\code{\link[=filter_signal]{filter_signal()}} instead, which computes \code{coeffs} from a kernel function.
+}
+\examples{
+g <- graph_path(6)
+signal <- c(1, 5, 2, 8, 3, 9)
+# constant coefficient (c0 = 1, rest 0) is the identity filter
+coeffs <- c(1, rep(0, 9))
+chebyshev_filter(g, signal, coeffs)
 }

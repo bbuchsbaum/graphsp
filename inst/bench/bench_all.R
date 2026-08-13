@@ -1,4 +1,4 @@
-# Run all rgsp benchmarks
+# Run all graphsp benchmarks
 #
 # Usage:
 #   Rscript inst/bench/bench_all.R [--quick]
@@ -7,14 +7,14 @@
 #   --quick  Run quick benchmarks with smaller sizes (for CI smoke tests)
 
 suppressPackageStartupMessages({
-  library(rgsp)
+  library(graphsp)
 })
 
 args <- commandArgs(trailingOnly = TRUE)
 quick_mode <- "--quick" %in% args
 
 cat(strrep("=", 70), "\n")
-cat("rgsp Comprehensive Benchmark Suite\n")
+cat("graphsp Comprehensive Benchmark Suite\n")
 cat(sprintf("Mode: %s\n", if (quick_mode) "QUICK (CI smoke test)" else "FULL"))
 cat(sprintf("Date: %s\n", Sys.time()))
 cat(strrep("=", 70), "\n\n")
@@ -124,13 +124,19 @@ run_quick_benchmarks <- function() {
 run_full_benchmarks <- function() {
   cat("Running full benchmarks...\n\n")
 
-  bench_dir <- system.file("bench", package = "rgsp")
+  bench_dir <- system.file("bench", package = "graphsp")
   if (bench_dir == "") bench_dir <- "inst/bench"
 
   results <- list()
 
   # Run individual benchmark scripts
-  scripts <- c("bench_gft.R", "bench_chebyshev.R", "bench_wavelets.R", "bench_sparsify_spectral.R")
+  scripts <- c(
+    "bench_gft.R",
+    "bench_chebyshev.R",
+    "bench_wavelets.R",
+    "bench_sparsify_spectral.R",
+    "bench_directional_smoke.R"
+  )
 
   for (script in scripts) {
     script_path <- file.path(bench_dir, script)

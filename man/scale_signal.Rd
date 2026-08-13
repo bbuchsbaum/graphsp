@@ -14,17 +14,15 @@ scale_signal(palette = "viridis", direction = 1, midpoint = 0)
 \item{midpoint}{for diverging scales, the value at the midpoint (default: 0)}
 }
 \value{
-ggplot2 scale object
+A ggplot2 colour scale object, to be added to a ggplot with \code{+}.
 }
 \description{
 Get pre-defined color scales for signal visualization.
 }
 \examples{
-\dontrun{
 g <- graph_ring(20)
 g <- graph_set_coords(g, "circle")
-signal <- sin(seq(0, 2*pi, length.out = 20))
+signal <- sin(seq(0, 2 * pi, length.out = 20))
 plot_signal(g, signal) + scale_signal("diverging")
-}
 
 }

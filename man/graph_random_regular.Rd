@@ -15,6 +15,12 @@ graph_random_regular(n, degree, seed = NULL, normalized = FALSE)
 
 \item{normalized}{logical; normalized Laplacian}
 }
+\value{
+a gsp_graph object
+}
 \description{
 Random regular graph (configuration model)
+}
+\examples{
+g <- graph_random_regular(10, degree = 3, seed = 1)
 }

@@ -1,6 +1,6 @@
-# rgsp 0.1.0
+# graphsp 0.3.0
 
-Initial release of rgsp, a Graph Signal Processing toolkit for R.
+First CRAN release of graphsp, a Graph Signal Processing toolkit for R.
 
 ## Features
 
@@ -25,6 +25,10 @@ Initial release of rgsp, a Graph Signal Processing toolkit for R.
 
 ### Wavelets
 - SGWT: `sgwt()`, `isgwt()`
+- Directional SGWT: `dsgwt_riesz()`, `dsgwt_riesz_magnitude()`, and
+  `dsgwt_steer()` with explicit node-band-direction-signal output metadata
+- Directional graph construction: `graph_gradient()` and
+  `graph_steerable_family()` with isolated-node guardrails
 - Wavelet banks: `mexican_hat_wavelet_bank()`, `meyer_wavelet_bank()`, `wavelet_heat_bank()`, `wavelet_heat_transform()`
 - Tight frames: `tight_frame_regular()`, `tight_frame_held()`, `tight_frame_simoncelli()`, `tight_frame_papadakis()`, `tight_frame_bank()`
 - Gabor/modulation: `gabor_filter_bank()`, `modulation_transform()`
@@ -52,6 +56,14 @@ Initial release of rgsp, a Graph Signal Processing toolkit for R.
 - Layout algorithms: `graph_set_coords()` (spring, random, circle, grid, spectral, line)
 - Plotting: `plot_graph()`, `plot_signal()`, `plot_filter_response()`, `plot_wavelet_coeffs()`, `plot_band_energy()`, `plot_spectrogram()`
 - Style presets: `theme_gsp()`, `scale_signal()`, `scale_fill_gsp()`, `legend_position()`, `graph_title()`
+
+### Documentation and release preparation
+
+- Task-oriented getting-started, filtering, optimization, directional-wavelet,
+  and benchmarking vignettes
+- A pkgdown reference index, PyGSP transition guide, and GitHub Pages workflow
+- Directional runtime, memory-scaling, and cache-reuse benchmark scripts
+- Expanded package attribution, examples, and release checks
 
 ## Technical Details
 

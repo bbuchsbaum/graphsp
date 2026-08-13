@@ -11,6 +11,12 @@ proj_l2_ball(y, r)
 
 \item{r}{radius}
 }
+\value{
+numeric vector, same length as \code{y}, projected onto the l2-ball of radius \code{r}
+}
 \description{
 l2-ball projection
+}
+\examples{
+proj_l2_ball(c(3, 4), r = 1)
 }

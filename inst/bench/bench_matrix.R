@@ -8,7 +8,7 @@
 suppressPackageStartupMessages({
   library(bench)
   library(Matrix)
-  library(rgsp)
+  library(graphsp)
 })
 
 run_case <- function(graph_fun, n, K, t) {
@@ -17,7 +17,7 @@ run_case <- function(graph_fun, n, K, t) {
   lmax <- lambda_max(g)
   kernel <- kernel_heat(t)
   mark(
-    rgsp = filter_signal(g, x, kernel, K = K, lmax = lmax),
+    graphsp = filter_signal(g, x, kernel, K = K, lmax = lmax),
     iterations = 3,
     check = FALSE
   )

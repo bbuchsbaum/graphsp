@@ -23,3 +23,9 @@
 ^\.rcmdcheck_result\.rds$
 ^src/Makevars\.bak$
 ^data-raw$
+^pkgdown$
+^\.albersdown\.bak$
+^cran-comments\.md$
+^CRAN-SUBMISSION$
+^\.\.Rcheck$
+^tests/testthat/Rplots\.pdf$

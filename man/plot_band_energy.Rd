@@ -12,16 +12,15 @@ plot_band_energy(W, title = "Wavelet Energy by Scale")
 \item{title}{plot title}
 }
 \value{
-ggplot object
+A ggplot object showing a bar chart of the percentage of signal
+energy in each wavelet scale.
 }
 \description{
 Bar plot showing energy distribution across wavelet scales.
 }
 \examples{
-\dontrun{
 g <- graph_sensor(50, seed = 42)
 W <- sgwt(g, rnorm(50))
 plot_band_energy(W)
-}
 
 }

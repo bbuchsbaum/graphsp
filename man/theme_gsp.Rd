@@ -12,16 +12,15 @@ theme_gsp(preset = "default", base_size = 11)
 \item{base_size}{base font size}
 }
 \value{
-ggplot2 theme object
+A ggplot2 theme object (as returned by \code{ggplot2::theme()}), to be
+added to a ggplot with \code{+}.
 }
 \description{
 Pre-defined ggplot2 themes for graph signal processing visualizations.
 }
 \examples{
-\dontrun{
 g <- graph_ring(20)
 g <- graph_set_coords(g, "circle")
 plot_graph(g) + theme_gsp("minimal")
-}
 
 }

@@ -10,16 +10,15 @@ legend_position(position = "right")
 \item{position}{one of "right", "left", "top", "bottom", "none"}
 }
 \value{
-ggplot2 theme element for legend position
+A ggplot2 theme object (as returned by \code{ggplot2::theme()}) that
+sets the legend position, to be added to a ggplot with \code{+}.
 }
 \description{
 Convenience function to adjust legend position.
 }
 \examples{
-\dontrun{
 g <- graph_ring(20)
 g <- graph_set_coords(g, "circle")
 plot_graph(g, signal = rnorm(20)) + legend_position("bottom")
-}
 
 }

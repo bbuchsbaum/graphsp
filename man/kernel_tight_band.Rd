@@ -12,7 +12,14 @@ kernel_tight_band(low, high)
 
 \item{high}{upper cutoff}
 }
+\value{
+kernel function
+}
 \description{
 Tight frame-style band kernel (PyGSP-style)
 Uses half-cosine for transition; lowpass to band to highpass coverage.
+}
+\examples{
+k <- kernel_tight_band(low = 0.5, high = 2)
+k(c(0, 1, 2, 5))
 }

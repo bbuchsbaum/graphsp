@@ -11,6 +11,13 @@ kernel_meyer(low, high)
 
 \item{high}{high cutoff}
 }
+\value{
+kernel function
+}
 \description{
 Smooth Meyer-like kernel (transition band)
+}
+\examples{
+k <- kernel_meyer(low = 0.5, high = 2)
+k(c(0, 1, 2, 5))
 }

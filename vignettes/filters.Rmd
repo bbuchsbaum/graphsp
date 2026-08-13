@@ -16,11 +16,12 @@ resource_files:
 - albers-header.html
 
 vignette: |
-  %\VignetteIndexEntry{Graph Filters and Wavelets} %\VignetteEngine{knitr::rmarkdown} %\VignetteEncoding{UTF-8}
+  %\VignetteIndexEntry{Graph Filters and Wavelets}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r setup, include = FALSE}
-if (requireNamespace("ggplot2", quietly = TRUE) && requireNamespace("albersdown", quietly = TRUE)) ggplot2::theme_set(albersdown::theme_albers(family = params$family, preset = params$preset))
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
@@ -30,7 +31,7 @@ knitr::opts_chunk$set(
   fig.height = 5
 )
 
-library(rgsp)
+library(graphsp)
 
 set.seed(42)
 has_ggplot2 <- requireNamespace("ggplot2", quietly = TRUE)
@@ -49,7 +50,7 @@ cat(sprintf(
 ))
 ```
 
-Graph filtering is what you use when a node signal is easier to understand in terms of smooth versus local variation than in terms of raw adjacency entries. In `rgsp`, you define a spectral kernel, apply it with `filter_signal()`, and then inspect how the result changes across scales or bands.
+Graph filtering is what you use when a node signal is easier to understand in terms of smooth versus local variation than in terms of raw adjacency entries. In `graphsp`, you define a spectral kernel, apply it with `filter_signal()`, and then inspect how the result changes across scales or bands.
 
 This vignette uses one grid graph throughout so the effect of each filter remains visually interpretable.
 

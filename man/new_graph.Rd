@@ -15,6 +15,14 @@ new_graph(adjacency, coords = NULL, normalized = FALSE, directed = FALSE)
 
 \item{directed}{logical; if TRUE, Laplacian uses directed form (random-walk)}
 }
+\value{
+a gsp_graph object
+}
 \description{
 Create a graph object from adjacency
+}
+\examples{
+A <- Matrix::sparseMatrix(i = c(1, 2), j = c(2, 3), x = c(1, 1),
+                           dims = c(3, 3), symmetric = TRUE)
+g <- new_graph(A)
 }

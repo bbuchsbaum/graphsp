@@ -125,22 +125,22 @@ test_that("heat filter via Lanczos matches eigen filtering", {
 })
 
 test_that("Chebyshev coefficients are cached and reused", {
-  rgsp:::cheby_cache_clear()
+  graphsp:::cheby_cache_clear()
   g <- graph_ring(10)
   x <- rnorm(10)
   kern <- kernel_heat(0.2)
   # first call populates cache
   filter_signal(g, x, kern, K = 15)
-  sz1 <- length(ls(envir = rgsp:::`.cheby_cache`))
+  sz1 <- length(ls(envir = graphsp:::`.cheby_cache`))
   # second call should not increase cache size
   filter_signal(g, x, kern, K = 15)
-  sz2 <- length(ls(envir = rgsp:::`.cheby_cache`))
+  sz2 <- length(ls(envir = graphsp:::`.cheby_cache`))
   expect_equal(sz1, sz2)
 })
 
 test_that("Jackson damping applies monotone weights", {
   K <- 20
-  w <- rgsp:::jackson_weights(K)
+  w <- graphsp:::jackson_weights(K)
   expect_equal(length(w), K)
   expect_true(all(w >= 0))
   expect_true(max(w) <= 1)
@@ -148,7 +148,7 @@ test_that("Jackson damping applies monotone weights", {
 })
 
 test_that("Chebyshev coefficients trim negligible heat terms", {
-  coeffs <- rgsp:::cheby_coeffs(kernel_heat(0.25), K = 30, lmax = 4, cache = FALSE)
+  coeffs <- graphsp:::cheby_coeffs(kernel_heat(0.25), K = 30, lmax = 4, cache = FALSE)
   expect_lt(length(coeffs), 30)
   expect_equal(length(coeffs), 10)
 })

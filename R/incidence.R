@@ -2,6 +2,10 @@
 #' @param g gsp_graph
 #' @param oriented logical; if TRUE, use i<j orientation with +w at i, -w at j
 #' @return list with sparse incidence matrix `B` (m x n) and vectors `rows`, `cols`, `w`
+#' @examples
+#' g <- graph_path(4)
+#' inc <- graph_incidence(g)
+#' inc$B
 #' @export
 graph_incidence <- function(g, oriented = TRUE) {
   adj <- g$adjacency
@@ -29,6 +33,10 @@ graph_incidence <- function(g, oriented = TRUE) {
 #' @param signal numeric vector/matrix of node values (n or n x m)
 #' @param oriented logical; pass to graph_incidence (TRUE uses i<j orientation)
 #' @return matrix of size m x m_signals (or vector length m) with edge gradients
+#' @examples
+#' g <- graph_path(4)
+#' signal <- c(1, 2, 4, 8)
+#' grad(g, signal)
 #' @export
 grad <- function(g, signal, oriented = TRUE) {
   if (is.null(dim(signal))) signal <- matrix(signal, ncol = 1)
@@ -45,6 +53,11 @@ grad <- function(g, signal, oriented = TRUE) {
 #' @param edge_signal numeric vector/matrix of edge values (m or m x k)
 #' @param oriented logical; pass to graph_incidence (must match grad orientation)
 #' @return matrix of size n x k (or vector length n)
+#' @examples
+#' g <- graph_path(4)
+#' signal <- c(1, 2, 4, 8)
+#' edge_signal <- grad(g, signal)
+#' div(g, edge_signal)
 #' @export
 div <- function(g, edge_signal, oriented = TRUE) {
   if (is.null(dim(edge_signal))) edge_signal <- matrix(edge_signal, ncol = 1)
@@ -60,6 +73,10 @@ div <- function(g, edge_signal, oriented = TRUE) {
 #' @param g gsp_graph
 #' @param oriented logical; orientation used for incidence
 #' @return list with components \code{B} (incidence), \code{grad}, \code{div}
+#' @examples
+#' g <- graph_path(4)
+#' ops <- compute_differential_operator(g)
+#' ops$grad(c(1, 2, 4, 8))
 #' @export
 compute_differential_operator <- function(g, oriented = TRUE) {
   inc <- graph_incidence(g, oriented = oriented)

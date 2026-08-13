@@ -21,3 +21,8 @@ list of \code{Nf} kernel functions (lowpass + wavelets)
 \description{
 Port of \code{pygsp.filters.Abspline} as a list of kernel functions.
 }
+\examples{
+g <- graph_path(10)
+bank <- abspline_filter_bank(g, Nf = 4)
+length(bank)
+}

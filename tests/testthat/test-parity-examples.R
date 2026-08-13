@@ -1,4 +1,5 @@
 skip_if_no_pygsp <- function() {
+  testthat::skip_on_cran()
   if (!requireNamespace("reticulate", quietly = TRUE)) {
     testthat::skip("reticulate not installed")
   }

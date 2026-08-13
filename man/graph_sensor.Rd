@@ -21,3 +21,6 @@ a gsp_graph object
 \description{
 Sensor graph (k-nearest neighbors)
 }
+\examples{
+g <- graph_sensor(20, k = 4, seed = 1)
+}

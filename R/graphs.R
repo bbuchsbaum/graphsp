@@ -5,6 +5,11 @@
 #' @param coords optional node coordinates (matrix/data.frame)
 #' @param normalized logical; if TRUE compute normalized Laplacian
 #' @param directed logical; if TRUE, Laplacian uses directed form (random-walk)
+#' @return a gsp_graph object
+#' @examples
+#' A <- Matrix::sparseMatrix(i = c(1, 2), j = c(2, 3), x = c(1, 1),
+#'                            dims = c(3, 3), symmetric = TRUE)
+#' g <- new_graph(A)
 #' @export
 new_graph <- function(adjacency, coords = NULL, normalized = FALSE, directed = FALSE) {
   if (methods::is(adjacency, "lMatrix")) {
@@ -49,6 +54,10 @@ new_graph <- function(adjacency, coords = NULL, normalized = FALSE, directed = F
 #' @param n number of nodes
 #' @param periodic if FALSE, returns a path graph
 #' @param normalized logical; compute normalized Laplacian
+#' @return a gsp_graph object
+#' @examples
+#' g <- graph_ring(8)
+#' g_path <- graph_ring(8, periodic = FALSE)
 #' @export
 graph_ring <- function(n, periodic = TRUE, normalized = FALSE) {
   adj <- adjacency_ring_cpp(as.integer(n), periodic = periodic)
@@ -62,6 +71,8 @@ graph_ring <- function(n, periodic = TRUE, normalized = FALSE) {
 #' @param n number of nodes
 #' @param normalized logical; compute normalized Laplacian
 #' @return a gsp_graph object
+#' @examples
+#' g <- graph_path(8)
 #' @export
 graph_path <- function(n, normalized = FALSE) {
   g <- graph_ring(n, periodic = FALSE, normalized = normalized)
@@ -76,6 +87,9 @@ graph_path <- function(n, normalized = FALSE) {
 #' @param nz number of nodes in z
 #' @param periodic wrap edges to make a 3D torus
 #' @param normalized logical; compute normalized Laplacian
+#' @return a gsp_graph object
+#' @examples
+#' g <- graph_grid3d(3, 3, 3)
 #' @export
 graph_grid3d <- function(nx, ny, nz, periodic = FALSE, normalized = FALSE) {
   adj <- adjacency_grid3d_cpp(as.integer(nx), as.integer(ny), as.integer(nz), periodic = periodic)
@@ -88,6 +102,9 @@ graph_grid3d <- function(nx, ny, nz, periodic = FALSE, normalized = FALSE) {
 #' @param ncol number of columns
 #' @param periodic wrap edges to make a torus
 #' @param normalized logical; compute normalized Laplacian
+#' @return a gsp_graph object
+#' @examples
+#' g <- graph_grid2d(4, 4)
 #' @export
 graph_grid2d <- function(nrow, ncol, periodic = FALSE, normalized = FALSE) {
   adj <- adjacency_grid2d_cpp(as.integer(nrow), as.integer(ncol), periodic = periodic)
@@ -104,6 +121,8 @@ graph_grid2d <- function(nrow, ncol, periodic = FALSE, normalized = FALSE) {
 #' @param normalized compute normalized Laplacian
 #' @param seed optional RNG seed for reproducibility
 #' @return a gsp_graph object
+#' @examples
+#' g <- graph_random_geometric(20, radius = 0.3, seed = 1)
 #' @export
 graph_random_geometric <- function(n, radius, normalized = FALSE, seed = NULL) {
   if (!is.null(seed)) {
@@ -123,6 +142,8 @@ graph_random_geometric <- function(n, radius, normalized = FALSE, seed = NULL) {
 #' @param normalized compute normalized Laplacian
 #' @param seed optional RNG seed for reproducibility
 #' @return a gsp_graph object
+#' @examples
+#' g <- graph_sensor(20, k = 4, seed = 1)
 #' @export
 graph_sensor <- function(n, k = 6, normalized = FALSE, seed = NULL) {
   if (!is.null(seed)) {
@@ -148,7 +169,7 @@ graph_sensor <- function(n, k = 6, normalized = FALSE, seed = NULL) {
 
 .load_pointcloud_rds <- function(name) {
   filename <- paste0(name, ".rds")
-  path <- system.file("extdata", "pointclouds", filename, package = "rgsp")
+  path <- system.file("extdata", "pointclouds", filename, package = "graphsp")
   if (path == "") {
     path <- file.path("inst", "extdata", "pointclouds", filename)
   }
@@ -162,6 +183,8 @@ graph_sensor <- function(n, k = 6, normalized = FALSE, seed = NULL) {
 #'
 #' @param normalized logical; compute normalized Laplacian
 #' @return a `gsp_graph` with `coords` and `info` indices
+#' @examples
+#' g <- graph_logo()
 #' @export
 graph_logo <- function(normalized = FALSE) {
   d <- .load_pointcloud_rds("logogsp")
@@ -176,6 +199,8 @@ graph_logo <- function(normalized = FALSE) {
 #' @param connected logical; if TRUE, match PyGSP's connected/binarized variant
 #' @param normalized logical; compute normalized Laplacian
 #' @return a `gsp_graph` with `coords` and `labels`
+#' @examples
+#' g <- graph_minnesota()
 #' @export
 graph_minnesota <- function(connected = TRUE, normalized = FALSE) {
   d <- .load_pointcloud_rds("minnesota")
@@ -203,6 +228,8 @@ graph_minnesota <- function(connected = TRUE, normalized = FALSE) {
 #'
 #' @param normalized logical; compute normalized Laplacian
 #' @return a `gsp_graph` with `coords`
+#' @examples
+#' g <- graph_airfoil()
 #' @export
 graph_airfoil <- function(normalized = FALSE) {
   d <- .load_pointcloud_rds("airfoil")
@@ -215,6 +242,8 @@ graph_airfoil <- function(normalized = FALSE) {
 #'
 #' @param normalized logical; compute normalized Laplacian
 #' @return a `gsp_graph` with 3D `coords`
+#' @examples
+#' g <- graph_bunny()
 #' @export
 graph_bunny <- function(normalized = FALSE) {
   d <- .load_pointcloud_rds("bunny")
@@ -253,6 +282,8 @@ graph_bunny <- function(normalized = FALSE) {
 #' @param seed optional RNG seed for reproducibility (synthesized)
 #' @param normalized logical; compute normalized Laplacian
 #' @return a `gsp_graph` with `coords` and `labels`
+#' @examples
+#' g <- graph_two_moons(moontype = "synthesized", N = 40, seed = 1)
 #' @export
 graph_two_moons <- function(moontype = c("standard", "synthesized"),
                             dim = 2,
@@ -311,6 +342,8 @@ graph_two_moons <- function(moontype = c("standard", "synthesized"),
 #' @param seed optional RNG seed
 #' @param normalized logical; compute normalized Laplacian
 #' @return a `gsp_graph` with `coords`
+#' @examples
+#' g <- graph_david_sensor_net()
 #' @export
 graph_david_sensor_net <- function(N = 64, seed = NULL, normalized = FALSE) {
   N <- as.integer(N)[1]
@@ -332,12 +365,12 @@ graph_david_sensor_net <- function(N = 64, seed = NULL, normalized = FALSE) {
   coords <- cbind(runif(N), runif(N))
 
   target_dist_cutoff <- -0.125 * N / 436.075 + 0.2183
-  T <- 0.6
-  s <- sqrt(-(target_dist_cutoff^2) / (2 * log(T)))
+  weight_cutoff <- 0.6
+  s <- sqrt(-(target_dist_cutoff^2) / (2 * log(weight_cutoff)))
 
   d <- as.matrix(dist(coords))
   W <- exp(-(d^2) / (2 * s^2))
-  W[W < T] <- 0
+  W[W < weight_cutoff] <- 0
   diag(W) <- 0
 
   adj <- Matrix::Matrix(W, sparse = TRUE)
@@ -364,6 +397,9 @@ graph_david_sensor_net <- function(N = 64, seed = NULL, normalized = FALSE) {
 #' @param eps small constant to avoid divide-by-zero for distance weights
 #'
 #' @return `gsp_graph` object
+#' @examples
+#' coords <- cbind(runif(20), runif(20))
+#' g <- graph_knn(coords, k = 4, seed = 1)
 #' @importFrom FNN get.knn
 #' @export
 graph_knn <- function(coords, k = 6, weight = c("heat", "binary", "distance", "pygsp"),
@@ -444,6 +480,9 @@ knn_graph <- graph_knn
 #' @param normalized compute normalized Laplacian
 #' @param seed optional RNG seed for reproducibility
 #' @return a gsp_graph object
+#' @examples
+#' P <- matrix(c(0.8, 0.1, 0.1, 0.8), nrow = 2)
+#' g <- graph_sbm(block_sizes = c(5, 5), P = P, seed = 1)
 #' @export
 graph_sbm <- function(block_sizes, P, normalized = FALSE, seed = NULL) {
   block_sizes <- as.integer(block_sizes)
@@ -533,6 +572,9 @@ graph_sbm <- function(block_sizes, P, normalized = FALSE, seed = NULL) {
 #' @param directed logical; if TRUE, edges oriented independently
 #' @param seed optional RNG seed
 #' @param normalized logical; use normalized Laplacian
+#' @return a gsp_graph object
+#' @examples
+#' g <- graph_erdos_renyi(15, p = 0.3, seed = 1)
 #' @export
 graph_erdos_renyi <- function(n, p, directed = FALSE, seed = NULL, normalized = FALSE) {
   if (!is.null(seed)) {
@@ -563,6 +605,9 @@ graph_erdos_renyi <- function(n, p, directed = FALSE, seed = NULL, normalized = 
 #' @param n number of nodes
 #' @param directed logical; directed edges (no self-loops)
 #' @param normalized logical; normalized Laplacian
+#' @return a gsp_graph object
+#' @examples
+#' g <- graph_complete(6)
 #' @export
 graph_complete <- function(n, directed = FALSE, normalized = FALSE) {
   adj <- Matrix::Matrix(1, n, n, sparse = TRUE)
@@ -576,6 +621,9 @@ graph_complete <- function(n, directed = FALSE, normalized = FALSE) {
 #' @param degree degree for each node (n*degree must be even)
 #' @param seed optional RNG seed
 #' @param normalized logical; normalized Laplacian
+#' @return a gsp_graph object
+#' @examples
+#' g <- graph_random_regular(10, degree = 3, seed = 1)
 #' @export
 graph_random_regular <- function(n, degree, seed = NULL, normalized = FALSE) {
   if (degree * n %% 2 != 0) stop("n*degree must be even")
@@ -598,6 +646,9 @@ graph_random_regular <- function(n, degree, seed = NULL, normalized = FALSE) {
 #' @param m edges per new node
 #' @param seed optional RNG seed
 #' @param normalized logical; normalized Laplacian
+#' @return a gsp_graph object
+#' @examples
+#' g <- graph_barabasi_albert(15, m = 2, seed = 1)
 #' @export
 graph_barabasi_albert <- function(n, m = 2, seed = NULL, normalized = FALSE) {
   if (m < 1 || m >= n) stop("m must be between 1 and n-1")
@@ -638,6 +689,9 @@ graph_barabasi_albert <- function(n, m = 2, seed = NULL, normalized = FALSE) {
 #' Clear cached quantities stored in a graph.
 #' @param g a gsp_graph object
 #' @return the graph with cleared cache
+#' @examples
+#' g <- graph_path(6)
+#' g <- graph_cache_clear(g)
 #' @export
 graph_cache_clear <- function(g) {
   if (is.environment(g$cache)) {
@@ -651,6 +705,9 @@ graph_cache_clear <- function(g) {
 #' Get (and cache) degree vector.
 #' @param g a gsp_graph object
 #' @return numeric vector of node degrees
+#' @examples
+#' g <- graph_path(6)
+#' d <- graph_degree(g)
 #' @export
 graph_degree <- function(g) {
   if (!is.null(g$degree)) return(g$degree)
@@ -665,6 +722,9 @@ graph_degree <- function(g) {
 #' @param g a gsp_graph object
 #' @param normalized use normalized Laplacian
 #' @return sparse Laplacian matrix
+#' @examples
+#' g <- graph_path(6)
+#' L <- graph_laplacian(g)
 #' @export
 graph_laplacian <- function(g, normalized = g$normalized) {
   key <- paste0("lap_", normalized)
@@ -682,6 +742,9 @@ graph_laplacian <- function(g, normalized = g$normalized) {
 #' @param g a gsp_graph object
 #' @param factor multiplicative factor for edge weights
 #' @return a new gsp_graph with rescaled weights
+#' @examples
+#' g <- graph_path(6)
+#' g2 <- graph_rescale(g, factor = 0.5)
 #' @export
 graph_rescale <- function(g, factor) {
   adj <- g$adjacency * factor
@@ -693,6 +756,9 @@ graph_rescale <- function(g, factor) {
 #' @param g a gsp_graph object
 #' @param tol values with abs < tol are dropped
 #' @return a new gsp_graph with small weights removed
+#' @examples
+#' g <- graph_path(6)
+#' g2 <- graph_sparsify(g, tol = 1e-6)
 #' @export
 graph_sparsify <- function(g, tol = 1e-12) {
   adj <- g$adjacency
@@ -709,6 +775,8 @@ graph_sparsify <- function(g, tol = 1e-12) {
 #' @param x a gsp_graph object
 #' @param ... additional arguments (ignored)
 #' @return invisibly returns the graph
+#' @examples
+#' print(graph_path(5))
 #' @method print gsp_graph
 #' @export
 print.gsp_graph <- function(x, ...) {
@@ -723,45 +791,14 @@ print.gsp_graph <- function(x, ...) {
 
 # Directional utilities ------------------------------------------------------
 
-#' Oriented incidence matrix of a graph
-#'
-#' Returns an E x N sparse incidence matrix with a fixed orientation
-#' (i<j for undirected graphs, edge direction for directed graphs).
-#' Attributes `edge_weights`, `edge_i`, `edge_j` store edge data.
-#' @param g gsp_graph
-#' @return sparse matrix of size (n_edges x n_nodes)
-#' @export
-graph_incidence <- function(g) {
-  if (!inherits(g, "gsp_graph")) stop("'g' must be a gsp_graph")
-  A <- methods::as(g$adjacency, "TsparseMatrix")
-  if (g$directed) {
-    idx_i <- A@i + 1L
-    idx_j <- A@j + 1L
-    w <- A@x
-  } else {
-    keep <- A@i < A@j
-    idx_i <- A@i[keep] + 1L
-    idx_j <- A@j[keep] + 1L
-    w <- A@x[keep]
-  }
-  m <- length(idx_i)
-  B <- Matrix::sparseMatrix(
-    i = rep(seq_len(m), 2),
-    j = c(idx_i, idx_j),
-    x = c(rep(1, m), rep(-1, m)),
-    dims = c(m, g$n)
-  )
-  attr(B, "edge_weights") <- w
-  attr(B, "edge_i") <- idx_i
-  attr(B, "edge_j") <- idx_j
-  B
-}
-
 #' Weighted gradient operator on a graph
 #'
 #' Gradient matrix D such that Dx gives weighted edge differences (sqrt(w)*(x_i - x_j)).
 #' @param g gsp_graph
 #' @return sparse matrix (n_edges x n_nodes)
+#' @examples
+#' g <- graph_path(6)
+#' D <- graph_gradient(g)
 #' @export
 graph_gradient <- function(g) {
   A <- methods::as(g$adjacency, "TsparseMatrix")
@@ -830,6 +867,9 @@ graph_gradient <- function(g) {
 #' @param min_weight weights below this are dropped
 #' @param check_degrees logical; enforce min_degree and warn on isolation
 #' @return list of gsp_graph objects, one per orientation
+#' @examples
+#' g <- graph_grid2d(4, 4)
+#' fam <- graph_steerable_family(g, n_directions = 2)
 #' @export
 graph_steerable_family <- function(g,
                                    n_directions = 3L,

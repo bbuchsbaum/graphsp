@@ -13,6 +13,15 @@ igft(g, coeffs, k = NULL)
 
 \item{k}{eigenpairs to use; NULL for full basis}
 }
+\value{
+matrix of node-domain values reconstructed from \code{coeffs} (n x m)
+}
 \description{
 Inverse Graph Fourier Transform
+}
+\examples{
+g <- graph_path(6)
+signal <- c(1, 5, 2, 8, 3, 9)
+coeffs <- gft(g, signal)
+igft(g, coeffs)
 }

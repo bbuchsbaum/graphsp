@@ -10,7 +10,14 @@ kernel_wave(t)
 \arguments{
 \item{t}{time parameter}
 }
+\value{
+kernel function
+}
 \description{
 Wave (cosine) kernel for wave equation propagation
 h(lambda) = cos(t * sqrt(lambda))
+}
+\examples{
+k <- kernel_wave(t = 1)
+k(c(0, 1, 2, 5))
 }

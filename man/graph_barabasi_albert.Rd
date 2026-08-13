@@ -15,6 +15,12 @@ graph_barabasi_albert(n, m = 2, seed = NULL, normalized = FALSE)
 
 \item{normalized}{logical; normalized Laplacian}
 }
+\value{
+a gsp_graph object
+}
 \description{
 Barabasi-Albert preferential attachment graph
+}
+\examples{
+g <- graph_barabasi_albert(15, m = 2, seed = 1)
 }

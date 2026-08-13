@@ -7,6 +7,10 @@
 #' @param g gsp_graph
 #' @param keep integer vector of node indices to keep (1-based)
 #' @return reduced gsp_graph on |keep| nodes
+#' @examples
+#' g <- graph_path(8)
+#' gr <- kron_reduction(g, keep = c(1, 3, 5, 7))
+#' gr$n
 #' @export
 kron_reduction <- function(g, keep) {
   keep <- as.integer(keep)
@@ -45,6 +49,10 @@ kron_reduction <- function(g, keep) {
 #' @param keep_fraction fraction of nodes to keep each level (0,1)
 #' @param seed optional seed for reproducibility
 #' @return list with elements `graphs` (level 0..L) and `keeps` (indices per level)
+#' @examples
+#' g <- graph_path(8)
+#' mr <- graph_multiresolution(g, levels = 2, seed = 1)
+#' length(mr$graphs)
 #' @export
 graph_multiresolution <- function(g, levels = 1, keep_fraction = 0.5, seed = NULL) {
   if (!is.null(seed)) {
@@ -73,6 +81,10 @@ graph_multiresolution <- function(g, levels = 1, keep_fraction = 0.5, seed = NUL
 #' @param signal numeric vector length n
 #' @param keep indices kept (if NULL, keep every other node)
 #' @return list with coarse, detail, keep, elim
+#' @examples
+#' g <- graph_path(8)
+#' pa <- pyramid_analysis(g, signal = 1:8)
+#' pa$coarse
 #' @export
 pyramid_analysis <- function(g, signal, keep = NULL) {
   n <- g$n
@@ -90,6 +102,10 @@ pyramid_analysis <- function(g, signal, keep = NULL) {
 #'
 #' @param p list from pyramid_analysis
 #' @return reconstructed signal
+#' @examples
+#' g <- graph_path(8)
+#' pa <- pyramid_analysis(g, signal = 1:8)
+#' pyramid_synthesis(pa)
 #' @export
 pyramid_synthesis <- function(p) {
   n <- length(p$coarse) + length(p$detail)
@@ -172,6 +188,10 @@ pyramid_synthesis <- function(p) {
 #'     \item{keeps}{list of kept indices at each level (in previous graph)}
 #'     \item{roots}{root index at each level (in that level's graph)}
 #'   }
+#' @examples
+#' g <- graph_path(8)
+#' tm <- tree_multiresolution(g, levels = 2)
+#' length(tm$graphs)
 #' @export
 tree_multiresolution <- function(g,
                                  levels,

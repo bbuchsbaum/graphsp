@@ -500,26 +500,26 @@ test_that("filter_signal handles small graphs", {
 })
 
 test_that("cheby_coeffs caching works correctly", {
-  rgsp:::cheby_cache_clear()
+  graphsp:::cheby_cache_clear()
 
   kernel <- kernel_heat(0.3)
   lmax <- 2.0
 
   # First call
-  c1 <- rgsp:::cheby_coeffs(kernel, K = 20, lmax = lmax)
-  sz1 <- length(ls(envir = rgsp:::`.cheby_cache`))
+  c1 <- graphsp:::cheby_coeffs(kernel, K = 20, lmax = lmax)
+  sz1 <- length(ls(envir = graphsp:::`.cheby_cache`))
 
   # Second call should hit cache
-  c2 <- rgsp:::cheby_coeffs(kernel, K = 20, lmax = lmax)
-  sz2 <- length(ls(envir = rgsp:::`.cheby_cache`))
+  c2 <- graphsp:::cheby_coeffs(kernel, K = 20, lmax = lmax)
+  sz2 <- length(ls(envir = graphsp:::`.cheby_cache`))
 
   expect_identical(c1, c2)
   expect_equal(sz1, sz2)
 
   # Different parameters create a separate cache entry, even if trimming
   # makes the effective coefficient vector shorter than the requested K.
-  c3 <- rgsp:::cheby_coeffs(kernel, K = 25, lmax = lmax)
-  sz3 <- length(ls(envir = rgsp:::`.cheby_cache`))
+  c3 <- graphsp:::cheby_coeffs(kernel, K = 25, lmax = lmax)
+  sz3 <- length(ls(envir = graphsp:::`.cheby_cache`))
   expect_equal(sz3, sz2 + 1)
   expect_true(length(c3) >= length(c1))
   expect_true(length(c3) <= 25)

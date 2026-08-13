@@ -51,3 +51,8 @@ list of filtered signals, one per scale (as in \code{\link[=wavelet_heat_transfo
 Build a k-nearest-neighbor graph from coordinates and apply the heat wavelet
 transform in one step.
 }
+\examples{
+coords <- as.matrix(expand.grid(x = 1:4, y = 1:3))
+signal <- as.numeric(seq_len(nrow(coords)))
+wavelet_heat_knn(coords, signal, scales = c(1, 2), k = 4)
+}

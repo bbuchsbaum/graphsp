@@ -17,3 +17,8 @@ list with components \code{B} (incidence), \code{grad}, \code{div}
 \description{
 Returns a list containing the incidence matrix and closures for grad/div.
 }
+\examples{
+g <- graph_path(4)
+ops <- compute_differential_operator(g)
+ops$grad(c(1, 2, 4, 8))
+}

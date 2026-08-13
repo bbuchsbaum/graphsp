@@ -13,9 +13,9 @@
 #'
 #' @param g gsp_graph object
 #' @param n_scales number of scales (default: 4)
-#' @param lmax spectral radius (computed if NULL
+#' @param lmax spectral radius (computed if NULL)
 #' @return numeric vector of scales
-#' @keywords internal
+#' @noRd
 auto_wavelet_scales <- function(g, n_scales = 4, lmax = NULL) {
   lmax <- lmax %||% lambda_max(g, normalized = g$normalized)
   # Scales from fine (high freq) to coarse (low freq)
@@ -134,7 +134,6 @@ sgwt_cheby_coeffs <- function(kernels, K, lmax, jackson = FALSE) {
 #' Hammond, D. K., Vandergheynst, P., & Gribonval, R. (2011). Wavelets on graphs
 #' via spectral graph theory. Applied and Computational Harmonic Analysis, 30(2), 129-150.
 #'
-#' @export
 #' @seealso [isgwt()], [filter_signal()], [kernel_mexican_hat()]
 #'
 #' @examples
@@ -144,6 +143,7 @@ sgwt_cheby_coeffs <- function(kernels, K, lmax, jackson = FALSE) {
 #' W <- sgwt(g, signal, scales = c(1, 2), K = 15)
 #' print(W)
 #'
+#' @export
 sgwt <- function(g, x,
                                scales = NULL,
                                wavelet = "mexican_hat",
@@ -230,8 +230,16 @@ sgwt <- function(g, x,
 #'     \item{wavelet}{wavelet type}
 #'   }
 #'
-#' @export
 #' @seealso [dsgwt_riesz_magnitude()], [dsgwt_steer()], [sgwt()]
+#'
+#' @examples
+#' g <- graph_path(8)
+#' signal <- rnorm(8)
+#' res <- dsgwt_riesz(g, signal, scales = c(1, 2), K = 15)
+#' dim(res$node_coeffs)
+#' dim(res$edge_coeffs)
+#'
+#' @export
 dsgwt_riesz <- function(g, x,
                         scales = NULL,
                         wavelet = "heat",
@@ -286,8 +294,16 @@ dsgwt_riesz <- function(g, x,
 #'
 #' @return array of node-wise magnitudes with dimensions (n_nodes x n_bands x n_signals)
 #'
-#' @export
 #' @seealso [dsgwt_riesz()]
+#'
+#' @examples
+#' g <- graph_path(8)
+#' signal <- rnorm(8)
+#' res <- dsgwt_riesz(g, signal, scales = c(1, 2), K = 15)
+#' mag <- dsgwt_riesz_magnitude(res)
+#' dim(mag)
+#'
+#' @export
 dsgwt_riesz_magnitude <- function(obj) {
   if (!inherits(obj, "dsgwt_riesz")) stop("obj must be a dsgwt_riesz")
   B <- obj$incidence
@@ -335,8 +351,15 @@ dsgwt_riesz_magnitude <- function(obj) {
 #'     \item{g}{reference to the graph}
 #'   }
 #'
-#' @export
 #' @seealso [dsgwt_riesz()], [sgwt()], [graph_steerable_family()]
+#'
+#' @examples
+#' g <- graph_grid2d(4, 4)
+#' signal <- rnorm(16)
+#' res <- dsgwt_steer(g, signal, n_directions = 2, scales = c(1, 2), K = 15)
+#' dim(res$coeffs)
+#'
+#' @export
 dsgwt_steer <- function(g, x,
                         n_directions = 3L,
                         orientations = NULL,
@@ -453,6 +476,14 @@ dsgwt_steer <- function(g, x,
 #' @param ... passed to [dsgwt_steer()] or [dsgwt_riesz()] (e.g., `n_directions`, `orientations`, `scales`, `wavelet`, `K`)
 #'
 #' @return object of class `dsgwt_steer` or `dsgwt_riesz`
+#'
+#' @examples
+#' coords <- cbind(runif(15), runif(15))
+#' signal <- rnorm(15)
+#' res <- directional_wavelet_knn(coords, signal, method = "riesz",
+#'                                k = 4, scales = c(1, 2), K = 15)
+#' dim(res$node_coeffs)
+#'
 #' @export
 directional_wavelet_knn <- function(coords, signal,
                                     method = c("steer", "riesz"),
@@ -487,7 +518,7 @@ directional_wavelet_knn <- function(coords, signal,
 #' @param lmax spectral radius
 #' @param n_samples number of spectral samples
 #' @return named numeric vector c(A = lower, B = upper)
-#' @keywords internal
+#' @noRd
 estimate_frame_bounds <- function(kernels, lmax, n_samples = 100) {
   lambdas <- seq(0, lmax, length.out = n_samples)
 
@@ -510,6 +541,14 @@ estimate_frame_bounds <- function(kernels, lmax, n_samples = 100) {
 #' @param lmax optional spectral radius
 #' @param jackson use Jackson damping for Chebyshev filters
 #' @return list with elements diag (length n), A, B, method
+#'
+#' @examples
+#' g <- graph_path(8)
+#' kernels <- list(kernel_heat(1), kernel_heat(2))
+#' fr <- compute_frame(g, kernels, method = "exact")
+#' fr$A
+#' fr$B
+#'
 #' @export
 compute_frame <- function(g, kernels, method = c("diag_hutch", "exact"),
                           R = 32, K = 30, lmax = NULL, jackson = FALSE) {
@@ -558,6 +597,13 @@ compute_frame <- function(g, kernels, method = c("diag_hutch", "exact"),
 #' @param lmax optional spectral radius
 #' @param jackson logical; use Jackson damping
 #' @return matrix of size n x length(scales) (or array n x scales x m)
+#'
+#' @examples
+#' g <- graph_path(8)
+#' signal <- rnorm(8)
+#' spec <- compute_spectrogram(g, signal, scales = c(1, 2), K = 15)
+#' dim(spec)
+#'
 #' @export
 compute_spectrogram <- function(g, signal, scales,
                                 window = function(s) kernel_heat(s),
@@ -615,7 +661,6 @@ compute_spectrogram <- function(g, signal, scales,
 #' Hammond, D. K., Vandergheynst, P., & Gribonval, R. (2011). Wavelets on graphs
 #' via spectral graph theory. Applied and Computational Harmonic Analysis, 30(2), 129-150.
 #'
-#' @export
 #' @seealso [sgwt()], [sgwt_node_contribution()]
 #'
 #' @examples
@@ -638,6 +683,7 @@ compute_spectrogram <- function(g, signal, scales,
 #' # Only lowpass
 #' rec_lowpass <- isgwt(W, bands = "lowpass")
 #'
+#' @export
 isgwt <- function(W,
                   bands = NULL,
                   exclude_bands = NULL,
@@ -855,6 +901,15 @@ isgwt <- function(W,
 #' Print SGWT Coefficients
 #' @param x sgwt_coeffs object
 #' @param ... ignored
+#' @return the object \code{x}, invisibly. Called for the side effect of
+#'   printing a summary of the transform to the console.
+#'
+#' @examples
+#' g <- graph_path(8)
+#' signal <- rnorm(8)
+#' W <- sgwt(g, signal, scales = c(1, 2), K = 15)
+#' print(W)
+#'
 #' @method print sgwt_coeffs
 #' @export
 print.sgwt_coeffs <- function(x, ...) {
@@ -889,6 +944,13 @@ print.sgwt_coeffs <- function(x, ...) {
 #' @param x dsgwt_riesz object
 #' @param ... additional arguments (ignored)
 #' @return invisibly returns the object
+#'
+#' @examples
+#' g <- graph_path(8)
+#' signal <- rnorm(8)
+#' res <- dsgwt_riesz(g, signal, scales = c(1, 2), K = 15)
+#' print(res)
+#'
 #' @method print dsgwt_riesz
 #' @export
 print.dsgwt_riesz <- function(x, ...) {
@@ -908,6 +970,13 @@ print.dsgwt_riesz <- function(x, ...) {
 #' @param x dsgwt_steer object
 #' @param ... additional arguments (ignored)
 #' @return invisibly returns the object
+#'
+#' @examples
+#' g <- graph_grid2d(4, 4)
+#' signal <- rnorm(16)
+#' res <- dsgwt_steer(g, signal, n_directions = 2, scales = c(1, 2), K = 15)
+#' print(res)
+#'
 #' @method print dsgwt_steer
 #' @export
 print.dsgwt_steer <- function(x, ...) {
@@ -926,6 +995,17 @@ print.dsgwt_steer <- function(x, ...) {
 #' Summarize Wavelet Coefficients
 #' @param object sgwt_coeffs object
 #' @param ... ignored
+#' @return invisibly, a list with a single element \code{band_energy} (a
+#'   named numeric vector giving the mean squared coefficient energy in each
+#'   band). Called mainly for the side effect of printing a text summary of
+#'   the energy distribution across bands.
+#'
+#' @examples
+#' g <- graph_path(8)
+#' signal <- rnorm(8)
+#' W <- sgwt(g, signal, scales = c(1, 2), K = 15)
+#' summary(W)
+#'
 #' @method summary sgwt_coeffs
 #' @export
 summary.sgwt_coeffs <- function(object, ...) {
@@ -967,8 +1047,20 @@ summary.sgwt_coeffs <- function(object, ...) {
 #'
 #' @param x sgwt_coeffs object
 #' @param signal_idx which signal to plot (default: 1)
-#' @param type "heatmap" (default), "energy", or "coeffs"
+#' @param type "energy" (default), "heatmap", or "coeffs"
 #' @param ... additional arguments passed to plotting functions
+#' @return the object \code{x}, invisibly. Called for its side effect of
+#'   drawing a base R plot: a bar chart of energy per band (`type =
+#'   "energy"`), a node-by-scale heatmap (`type = "heatmap"`), or a panel of
+#'   per-band coefficient histograms (`type = "coeffs"`).
+#'
+#' @examples
+#' g <- graph_path(8)
+#' signal <- rnorm(8)
+#' W <- sgwt(g, signal, scales = c(1, 2), K = 15)
+#' plot(W)
+#' plot(W, type = "heatmap")
+#'
 #' @method plot sgwt_coeffs
 #' @export
 plot.sgwt_coeffs <- function(x, signal_idx = 1, type = "energy", ...) {
@@ -1008,7 +1100,7 @@ plot.sgwt_coeffs <- function(x, signal_idx = 1, type = "energy", ...) {
     }
 
     old_par <- par(mfrow = c(1, n_bands), mar = c(2, 2, 2, 1))
-    on.exit(par(old_par))
+    on.exit(par(old_par), add = TRUE)
 
     for (b in seq_len(n_bands)) {
       hist(coeffs_sig[, b],
@@ -1044,6 +1136,14 @@ plot.sgwt_coeffs <- function(x, signal_idx = 1, type = "energy", ...) {
 #' @param W sgwt_coeffs object from [sgwt()]
 #' @param scale numeric scale value or "lowpass"
 #' @return matrix of coefficients (n_nodes x n_signals)
+#'
+#' @examples
+#' g <- graph_path(8)
+#' X <- matrix(rnorm(8 * 2), nrow = 8)
+#' W <- sgwt(g, X, scales = c(1, 2), K = 15)
+#' coeffs_scale1 <- sgwt_coeffs_at_scale(W, scale = 1)
+#' dim(coeffs_scale1)
+#'
 #' @export
 sgwt_coeffs_at_scale <- function(W, scale) {
   if (scale == "lowpass") {
@@ -1091,7 +1191,6 @@ sgwt_coeffs_at_scale <- function(W, scale) {
 #' Atoms are localized around the center node, with spatial extent determined
 #' by the scale parameter. Larger scales produce more spread-out atoms.
 #'
-#' @export
 #' @seealso [sgwt()], [sgwt_node_contribution()]
 #'
 #' @examples
@@ -1107,6 +1206,7 @@ sgwt_coeffs_at_scale <- function(W, scale) {
 #' # Atoms are localized around the center node
 #' which.max(abs(atom))  # should be 42 or nearby
 #'
+#' @export
 sgwt_atom <- function(g, node, scale,
                       wavelet = "mexican_hat",
                       K = 30,
@@ -1171,7 +1271,6 @@ sgwt_atom <- function(g, node, scale,
 #' of each scale at that node. This is useful for identifying which nodes are
 #' dominated by fine-scale (local) vs coarse-scale (global) structure.
 #'
-#' @export
 #' @seealso [sgwt()], [sgwt_atom()], [isgwt()]
 #'
 #' @examples
@@ -1193,6 +1292,7 @@ sgwt_atom <- function(g, node, scale,
 #' # Find nodes dominated by coarse scales (global structure)
 #' coarse_scale_nodes <- which(dominant_scale <= 2)
 #'
+#' @export
 sgwt_node_contribution <- function(W, type = "energy", normalize = FALSE) {
   if (!inherits(W, "sgwt_coeffs")) {
     stop("'W' must be an sgwt_coeffs object from sgwt()")
@@ -1256,7 +1356,6 @@ sgwt_node_contribution <- function(W, type = "energy", normalize = FALSE) {
 #'
 #' @return numeric vector (if single signal and single node) or matrix
 #'
-#' @export
 #' @seealso [isgwt()], [sgwt_node_contribution()]
 #'
 #' @examples
@@ -1270,6 +1369,7 @@ sgwt_node_contribution <- function(W, type = "energy", normalize = FALSE) {
 #' # Get coarse-scale component at nodes 1-10
 #' coarse_vals <- sgwt_reconstruct_at(W, nodes = 1:10, bands = c(10, 20))
 #'
+#' @export
 sgwt_reconstruct_at <- function(W, nodes = NULL, bands = NULL) {
   if (!inherits(W, "sgwt_coeffs")) {
     stop("'W' must be an sgwt_coeffs object from sgwt()")
@@ -1320,7 +1420,6 @@ sgwt_reconstruct_at <- function(W, nodes = NULL, bands = NULL) {
 #'     \item{coeffs}{aggregated coefficients (n_nodes x n_bands)}
 #'     \item{sgwt}{`sgwt_coeffs` object with aggregated coeffs}
 #'   }
-#' @export
 #'
 #' @examples
 #' g <- graph_ring(20)
@@ -1328,6 +1427,7 @@ sgwt_reconstruct_at <- function(W, nodes = NULL, bands = NULL) {
 #' res <- wavelet_stat_map(g, X, stat = mean)
 #' plot(res$map, type = "h")
 #'
+#' @export
 wavelet_stat_map <- function(g, X, stat = mean, bands = NULL,
                              wavelet = "mexican_hat",
                              include_lowpass = TRUE,
@@ -1386,7 +1486,6 @@ wavelet_stat_map <- function(g, X, stat = mean, bands = NULL,
 #'   is available only for single-signal coefficients.
 #'
 #' @return data.frame
-#' @export
 #'
 #' @examples
 #' g <- graph_ring(10)
@@ -1394,6 +1493,7 @@ wavelet_stat_map <- function(g, X, stat = mean, bands = NULL,
 #' W <- sgwt(g, X, scales = c(2, 4))
 #' df_long <- sgwt_coeffs_tidy(W)
 #'
+#' @export
 sgwt_coeffs_tidy <- function(W, long = TRUE) {
   if (!inherits(W, "sgwt_coeffs")) {
     stop("'W' must be an sgwt_coeffs object from sgwt()")
@@ -1454,7 +1554,6 @@ sgwt_coeffs_tidy <- function(W, long = TRUE) {
 #' @param W sgwt_coeffs object from [sgwt()]
 #'
 #' @return data.frame with columns band, scale, energy, pct
-#' @export
 #'
 #' @examples
 #' g <- graph_ring(12)
@@ -1462,6 +1561,7 @@ sgwt_coeffs_tidy <- function(W, long = TRUE) {
 #' W <- sgwt(g, x, scales = c(1, 2, 4))
 #' band_energy_df(W)
 #'
+#' @export
 band_energy_df <- function(W) {
   if (!inherits(W, "sgwt_coeffs")) {
     stop("'W' must be an sgwt_coeffs object from sgwt()")

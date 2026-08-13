@@ -1,0 +1,197 @@
+---
+title: "Finding Directional Structure on a Graph"
+output:
+  rmarkdown::html_vignette:
+    toc: yes
+    toc_depth: 2
+    css: albers.css
+    includes:
+      in_header: albers-header.html
+params:
+  family: red
+  preset: homage
+resource_files:
+- albers.css
+- albers.js
+- albers-header.html
+vignette: |
+  %\VignetteIndexEntry{Finding Directional Structure on a Graph}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 7,
+  fig.height = 5
+)
+
+library(graphsp)
+
+set.seed(42)
+has_ggplot2 <- requireNamespace("ggplot2", quietly = TRUE)
+```
+
+```{r albers-classes, echo=FALSE, results='asis'}
+cat(sprintf(
+  paste0(
+    '<script>document.addEventListener("DOMContentLoaded",function(){',
+    'document.body.classList.remove("palette-red","palette-lapis","palette-ochre","palette-teal","palette-green","palette-violet","preset-homage","preset-study","preset-structural","preset-adobe","preset-midnight");',
+    'document.body.classList.add("palette-%s","preset-%s");',
+    '});</script>'
+  ),
+  params$family,
+  params$preset
+))
+```
+
+A standard spectral graph wavelet says where a signal changes and at what scale. A directional transform also asks whether those changes align with a spatial direction. You need a graph whose nodes have coordinates and one or more numeric signals with one row per node; the result is an array indexed by node, band, direction, and signal.
+
+This vignette builds a small grid with a horizontal stripe, measures its directional energy, and shows how to plan memory use before applying the same workflow to a larger graph.
+
+## What does directional structure look like?
+
+The signal below is constant along the horizontal axis and changes across the vertical axis. Its strongest directional response should therefore have a vertical normal.
+
+```{r make-stripe}
+side <- 16L
+g <- graph_grid2d(side, side, normalized = FALSE)
+stripe <- as.numeric(abs(g$coords[, 2] - median(g$coords[, 2])) <= 1)
+```
+
+```{r show-stripe, eval=has_ggplot2}
+plot_signal(g, stripe)
+```
+
+## Which orientation carries the energy?
+
+`dsgwt_steer()` reweights the graph for each requested orientation and applies the same wavelet bank to every reweighted graph. Here we compare the two coordinate axes.
+
+```{r steer-transform}
+orientations <- rbind(horizontal = c(1, 0), vertical = c(0, 1))
+
+directional <- dsgwt_steer(
+  g,
+  stripe,
+  orientations = orientations,
+  scales = c(1, 2),
+  wavelet = "mexican_hat",
+  K = 15,
+  alpha_isotropic = 0.2,
+  p = 2,
+  min_degree = 0
+)
+```
+
+The first band is the low-pass residual, so the comparison below sums squared coefficients over the two wavelet bands.
+
+```{r direction-energy}
+wavelet_bands <- seq.int(2L, dim(directional$coeffs)[2])
+energy <- apply(
+  directional$coeffs[, wavelet_bands, , , drop = FALSE]^2,
+  3,
+  sum
+)
+
+energy_summary <- data.frame(
+  orientation = rownames(orientations),
+  energy = as.numeric(energy)
+)
+knitr::kable(energy_summary, digits = 3)
+```
+
+```{r validate-direction-energy, include=FALSE}
+stopifnot(
+  identical(directional$dim_order, c("node", "band", "direction", "signal")),
+  all(is.finite(directional$coeffs)),
+  all(abs(sqrt(rowSums(directional$orientations^2)) - 1) < 1e-10),
+  length(unique(signif(energy, 10))) > 1,
+  which.max(energy) == 2L
+)
+```
+
+```{r plot-direction-energy, echo=FALSE}
+barplot(
+  energy_summary$energy,
+  names.arg = energy_summary$orientation,
+  ylab = "wavelet-band energy",
+  main = "The stripe changes across the vertical axis",
+  col = c("#c7d8e8", "#a73030")
+)
+```
+
+The vertical orientation carries more energy, as expected from the way the stripe changes. This is an orientation diagnostic, not a universal classifier: irregular coordinates, weak spatial embedding, and aggressive edge reweighting can all change the interpretation.
+
+## When should you use the Riesz-style result?
+
+`dsgwt_riesz()` keeps the original graph and takes a weighted graph gradient of each SGWT band. It is useful when edge-wise change is the natural output and you do not have a meaningful set of coordinate directions.
+
+```{r riesz-transform}
+riesz <- dsgwt_riesz(g, stripe, scales = c(1, 2), K = 15)
+node_magnitude <- dsgwt_riesz_magnitude(riesz)
+
+dim(node_magnitude)
+```
+
+```{r validate-riesz, include=FALSE}
+stopifnot(
+  all(is.finite(riesz$edge_coeffs)),
+  all(is.finite(node_magnitude)),
+  dim(node_magnitude)[1] == g$n,
+  max(node_magnitude) > 0
+)
+```
+
+Use `dsgwt_steer()` when named spatial orientations matter. Use `dsgwt_riesz()` when you need edge gradients or node-wise gradient magnitude without constructing orientation-specific graphs.
+
+## How expensive will the result be?
+
+Let $n$ be the node count, $B$ the number of output bands, $D$ the number of directions, $S$ the number of signals, and $K$ the Chebyshev order. The stored coefficient array requires exactly $8nBDS$ bytes because coefficients are double precision. The main filtering work grows approximately as $O(DBKS(|E| + n))$ for a sparse graph.
+
+```{r coefficient-memory}
+coefficient_gib <- function(n, bands, directions, signals) {
+  8 * n * bands * directions * signals / 1024^3
+}
+
+memory_examples <- data.frame(
+  nodes = c(10000, 100000, 100000),
+  bands = c(5, 5, 5),
+  directions = c(4, 6, 8),
+  signals = c(1, 10, 25)
+)
+memory_examples$coefficient_GiB <- with(
+  memory_examples,
+  coefficient_gib(nodes, bands, directions, signals)
+)
+knitr::kable(memory_examples, digits = 2)
+```
+
+```{r validate-memory, include=FALSE}
+stopifnot(
+  all(memory_examples$coefficient_GiB > 0),
+  isTRUE(all(diff(memory_examples$coefficient_GiB) > 0))
+)
+```
+
+As a practical planning rule, the default path is comfortable when the output is below roughly 250 MiB. Between 250 MiB and 1 GiB, set `memory_saving = TRUE` and watch total process memory. Above 1 GiB, batch signals or directions and persist each batch. These are operational thresholds, not package limits: the final coefficient array still has the size computed above, and `memory_saving = TRUE` only reduces intermediate working memory.
+
+Chebyshev coefficients are keyed by the kernel, spectral radius, order, and mapping rather than by direction. Adding directions therefore repeats sparse filtering work but does not create one coefficient-cache entry per direction. The scripts `inst/bench/bench_directional_smoke.R` and `inst/bench/bench_directional_cache_hits.R` let you verify runtime scaling and cache behavior on your own machine.
+
+## What does lambda mean here?
+
+The public directional API treats Laplacian eigenvalues, $\lambda$, as graph frequencies. It does not automatically convert them to a spatial angular frequency, $\omega$. A $\lambda \mapsto \omega$ conversion is experimental and should remain off unless the graph is an explicitly tagged regular grid and the chosen Laplacian convention has been validated against that grid's Fourier frequencies. On irregular graphs, reporting such a conversion would imply geometry the spectrum does not identify.
+
+## How do caches stay valid?
+
+Public graph transformations such as `graph_rescale()` and `graph_sparsify()` return a new graph with a fresh cache. If you deliberately modify `g$adjacency` in low-level code, clear all derived quantities before reusing the object:
+
+```{r invalidate-cache, eval=FALSE}
+g$adjacency <- 0.5 * g$adjacency
+g <- graph_invalidate_cache(g)
+```
+
+For a full performance workflow, continue with `vignette("benchmarks")`. For isotropic filters and ordinary SGWT, see `vignette("filters")`.

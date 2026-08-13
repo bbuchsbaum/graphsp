@@ -4,7 +4,7 @@
 # dsgwt_steer, and reports which direction has the strongest response.
 
 suppressPackageStartupMessages({
-  library(rgsp)
+  library(graphsp)
 })
 
 run_directional_demo <- function(nx = 32, ny = 32, stripe_angle = "horizontal",

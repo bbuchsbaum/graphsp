@@ -38,3 +38,6 @@ a \code{gsp_graph} with \code{coords} and \code{labels}
 \description{
 Two Moons graph (PyGSP dataset)
 }
+\examples{
+g <- graph_two_moons(moontype = "synthesized", N = 40, seed = 1)
+}

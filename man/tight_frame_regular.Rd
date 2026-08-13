@@ -16,10 +16,18 @@ tight_frame_simoncelli(lmax, J = 3)
 tight_frame_papadakis(lmax, J = 3)
 }
 \arguments{
-\item{lmax}{spectral radius}
+\item{lmax}{spectral radius, or a \code{gsp_graph}}
 
 \item{J}{number of dyadic bands}
 }
+\value{
+list of \code{J + 1} kernel functions, one per band
+}
 \description{
 Tight frame bank presets (Regular/Held/Simoncelli/Papadakis style)
+}
+\examples{
+g <- graph_path(10)
+bank <- tight_frame_regular(g, J = 3)
+length(bank)
 }

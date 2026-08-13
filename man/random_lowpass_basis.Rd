@@ -67,3 +67,8 @@ Builds a k-dimensional, graph-smooth orthonormal basis by filtering random
 probes with a low-pass kernel approximated by Chebyshev polynomials. No
 eigen-decomposition of the Laplacian is required.
 }
+\examples{
+g <- graph_grid2d(6, 6)
+rb <- random_lowpass_basis(g, k = 4, seed = 1)
+dim(rb$loadings)
+}

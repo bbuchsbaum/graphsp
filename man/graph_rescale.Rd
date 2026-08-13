@@ -17,3 +17,7 @@ a new gsp_graph with rescaled weights
 \description{
 Rescale edge weights by a factor (returns a new graph)
 }
+\examples{
+g <- graph_path(6)
+g2 <- graph_rescale(g, factor = 0.5)
+}

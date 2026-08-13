@@ -22,3 +22,8 @@ filtered signal (vector or matrix)
 Uses graph-specific fast transforms where available and falls back to the
 eigendecomposition otherwise.
 }
+\examples{
+g <- graph_path(6)
+signal <- as.numeric(1:6)
+filter_signal_exact(g, signal, kernel_heat(2))
+}

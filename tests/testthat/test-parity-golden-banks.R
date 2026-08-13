@@ -4,9 +4,9 @@
 # entry$kernel_evals[i,] gives the i-th band (row), NOT entry$kernel_evals[[i]].
 #
 # API differences:
-# - MexicanHat: PyGSP bandpass = scale*x*exp(-scale*x), rgsp = x*exp(-x/sigma)
+# - MexicanHat: PyGSP bandpass = scale*x*exp(-scale*x), graphsp = x*exp(-x/sigma)
 #   with sigma=1/scale. PyGSP_kernel = scale * rgsp_kernel (scale factor).
-# - Meyer: PyGSP uses smooth Meyer scaling function. rgsp uses kernel_rectangle
+# - Meyer: PyGSP uses smooth Meyer scaling function. graphsp uses kernel_rectangle
 #   for lowpass and kernel_meyer for bandpass. Different implementations,
 #   so exact kernel match is not expected. Test properties instead.
 
@@ -27,7 +27,7 @@ test_that("Golden MexicanHat bank: kernel shape matches with scale factor", {
   g <- graph_ring(20)
   eig <- sort(graph_eigenpairs(g)$values)
 
-  # Use the PyGSP scales directly with rgsp's kernel_mexican_hat
+  # Use the PyGSP scales directly with graphsp's kernel_mexican_hat
   pygsp_scales <- entry$scales
 
   for (i in seq_along(pygsp_scales)) {
@@ -104,7 +104,7 @@ test_that("Golden Meyer bank: kernels form partition of unity", {
   }
 
   # For a well-formed wavelet bank, SOS should be >= some minimum for interior eigenvalues
-  # (May not be exactly 1 since rgsp uses rectangle + Meyer, not a tight frame)
+  # (May not be exactly 1 since graphsp uses rectangle + Meyer, not a tight frame)
   interior <- eig > 1e-6 & eig < max(eig) - 1e-6
   if (any(interior)) {
     expect_true(all(sos[interior] > 0.1),

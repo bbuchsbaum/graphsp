@@ -11,6 +11,19 @@
 
 \item{...}{ignored}
 }
+\value{
+invisibly, a list with a single element \code{band_energy} (a
+named numeric vector giving the mean squared coefficient energy in each
+band). Called mainly for the side effect of printing a text summary of
+the energy distribution across bands.
+}
 \description{
 Summarize Wavelet Coefficients
+}
+\examples{
+g <- graph_path(8)
+signal <- rnorm(8)
+W <- sgwt(g, signal, scales = c(1, 2), K = 15)
+summary(W)
+
 }
