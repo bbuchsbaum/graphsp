@@ -40,9 +40,7 @@ Suggests:
     ggplot2,
     reticulate,
     bench,
-    pkgdown,
-    albersdown
-Additional_repositories: https://bbuchsbaum.r-universe.dev
+    pkgdown
 LinkingTo:
     Rcpp,
     RcppArmadillo

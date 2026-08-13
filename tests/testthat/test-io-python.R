@@ -4,6 +4,29 @@ test_that("graph-tool export helper is byte-compilable", {
   expect_error(compiler::cmpfun(graph_to_graphtool), NA)
 })
 
+test_that("Python graph exports validate graph inputs before backend setup", {
+  not_a_graph <- Matrix::Diagonal(3)
+
+  expect_error(graph_to_networkx(not_a_graph), "must be a gsp_graph", fixed = TRUE)
+  expect_error(graph_to_graphtool(not_a_graph), "must be a gsp_graph", fixed = TRUE)
+})
+
+test_that("graph file I/O validates format and backend choices", {
+  g <- graph_path(3)
+  path <- tempfile()
+
+  expect_error(graph_save(g, path, fmt = "invalid"), "should be one of")
+  expect_error(
+    graph_save(g, path, fmt = "graphml", backend = "invalid"),
+    "should be one of"
+  )
+  expect_error(graph_load(path, fmt = "invalid"), "should be one of")
+  expect_error(
+    graph_load(path, fmt = "graphml", backend = "invalid"),
+    "should be one of"
+  )
+})
+
 skip_if_no_networkx <- function() {
   testthat::skip_on_cran()
   if (!requireNamespace("reticulate", quietly = TRUE)) {
