@@ -25,9 +25,20 @@ jobs:
         with:
           use-public-rspm: true
 
+      - uses: actions/setup-python@v5
+        id: setup-python
+        with:
+          python-version: '3.12'
+
+      - name: Install Python deps for NetworkX I/O coverage
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy scipy networkx
+          echo "RETICULATE_PYTHON=$(which python)" >> "$GITHUB_ENV"
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::covr, any::xml2
+          extra-packages: any::covr, any::xml2, any::reticulate, any::ggplot2
           needs: coverage
 
       - name: Test coverage

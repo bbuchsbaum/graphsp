@@ -56,3 +56,31 @@ test_that("NetworkX round-trip preserves adjacency", {
   expect_equal(Matrix::drop0(g2$adjacency), Matrix::drop0(g$adjacency))
   expect_equal(as.matrix(g2$coords), as.matrix(g$coords))
 })
+
+test_that("NetworkX graph_save/graph_load round-trips common formats", {
+  skip_if_no_networkx()
+
+  g <- graph_path(8)
+  for (fmt in c("graphml", "gexf", "gml")) {
+    path <- tempfile(fileext = paste0(".", fmt))
+    on.exit(unlink(path), add = TRUE)
+    graph_save(g, path, fmt = fmt, backend = "networkx")
+    expect_true(file.exists(path))
+    g2 <- graph_load(path, fmt = fmt, backend = "networkx")
+    expect_s3_class(g2, "gsp_graph")
+    expect_equal(g2$n, g$n)
+    expect_equal(
+      Matrix::nnzero(Matrix::drop0(g2$adjacency)),
+      Matrix::nnzero(Matrix::drop0(g$adjacency))
+    )
+  }
+})
+
+test_that("NetworkX export without coords still round-trips", {
+  skip_if_no_networkx()
+
+  g <- graph_complete(6)
+  g_nx <- graph_to_networkx(g, include_coords = FALSE)
+  g2 <- graph_from_networkx(g_nx, include_coords = FALSE)
+  expect_equal(Matrix::drop0(g2$adjacency), Matrix::drop0(g$adjacency))
+})
