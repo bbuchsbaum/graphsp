@@ -2,6 +2,8 @@
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/bbuchsbaum/graphsp/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/bbuchsbaum/graphsp/actions/workflows/R-CMD-check.yaml)
+[![test-coverage](https://github.com/bbuchsbaum/graphsp/actions/workflows/test-coverage.yaml/badge.svg)](https://github.com/bbuchsbaum/graphsp/actions/workflows/test-coverage.yaml)
+[![Codecov test coverage](https://codecov.io/gh/bbuchsbaum/graphsp/branch/main/graph/badge.svg)](https://app.codecov.io/gh/bbuchsbaum/graphsp?branch=main)
 <!-- badges: end -->
 
 [Documentation website](https://bbuchsbaum.github.io/graphsp/)
